@@ -1,9 +1,22 @@
 package routing
 
-import "net/http"
+import (
+	"context"
+	"net/http"
+
+	auth "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
+)
 
 type dummyAuthHandler interface {
 	Authenticate(w http.ResponseWriter, r *http.Request)
+}
+
+type roomsHandler interface {
+	List(w http.ResponseWriter, r *http.Request)
+}
+
+type tokenProvider interface {
+	Parse(ctx context.Context, token string) (*auth.Principal, error)
 }
 
 type pathNormalizer interface {

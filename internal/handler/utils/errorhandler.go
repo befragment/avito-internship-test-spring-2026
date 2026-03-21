@@ -6,6 +6,8 @@ import (
 )
 
 const (
+	ErrCodeUnauthorized   = "UNAUTHORIZED"
+	ErrCodeForbidden      = "FORBIDDEN"
 	ErrCodeInvalidRequest = "INVALID_REQUEST"
 	ErrCodeInternal       = "INTERNAL_ERROR"
 	ErrInternalServer     = "internal server error"

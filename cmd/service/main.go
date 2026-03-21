@@ -22,8 +22,9 @@ import (
 	dummyuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/auth/dummy"
 	jwtprovider "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
 	l "github.com/avito-internships/test-backend-1-befragment/pkg/logger/zap"
-	pathnorm "github.com/avito-internships/test-backend-1-befragment/pkg/routers/normalizer/chi"
+	pathnorm "github.com/avito-internships/test-backend-1-befragment/pkg/routers/chi/normalizer"
 	shutdown "github.com/avito-internships/test-backend-1-befragment/pkg/shutdown"
+	room "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
 )
 
 func main() {
@@ -46,7 +47,9 @@ func main() {
 	dummyAuthUsecase := dummyuc.NewDummyAuthUsecase(tokenProvider)
 	dummyAuthHandler := dummyh.NewDummyAuthHandler(dummyAuthUsecase)
 
-	router := routing.Router(logger, pathNormalizer, dummyAuthHandler)
+	roomsHandler := room.NewHandler()
+
+	router := routing.Router(logger, tokenProvider, pathNormalizer, dummyAuthHandler, roomsHandler)
 	logger.Info("Starting service...")
 	go startServer(ctx, cfg.Port, router, logger)
 	<-ctx.Done()
