@@ -1,0 +1,81 @@
+basePath: /
+definitions:
+  dummy.DummyLoginRequest:
+    properties:
+      role:
+        enum:
+        - admin
+        - user
+        example: admin
+        type: string
+    type: object
+  dummy.DummyLoginResponse:
+    properties:
+      token:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+    type: object
+  utils.ErrorBody:
+    properties:
+      code:
+        example: INVALID_REQUEST
+        type: string
+      message:
+        example: invalid request
+        type: string
+    type: object
+  utils.ErrorResponse:
+    properties:
+      error:
+        $ref: '#/definitions/utils.ErrorBody'
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Сервис бронирования переговорок
+  title: Room Booking Service (Test Task)
+  version: "1.0"
+paths:
+  /_info:
+    get:
+      responses:
+        "200":
+          description: OK
+      summary: Проверить работоспособность сервиса
+      tags:
+      - Common
+  /dummyLogin:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: role payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dummy.DummyLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dummy.DummyLoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Получить тестовый JWT по роли
+      tags:
+      - Auth
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

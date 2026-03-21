@@ -1,0 +1,12 @@
+package dummy
+
+import (
+	"context"
+
+	"github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
+)
+
+type tokenProvider interface {
+	Generate(_ context.Context, userID string, role string) (string, error)
+	Parse(_ context.Context, tokenString string) (*auth.Principal, error)
+}

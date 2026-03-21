@@ -22,6 +22,7 @@ help:
 	@echo "  dc-up           - run docker compose up -d"
 	@echo "  dc-down         - run docker compose down"
 	@echo "  dc-psql         - run psql in postgres container"
+	@echo "  swag            - generate swagger docs"
 
 
 .PHONY: build build-service
@@ -96,4 +97,7 @@ fmt:
 .PHONY: lint
 lint:
 	golangci-lint run
-	
+
+.PHONY: swag
+swag:
+	swag init -g cmd/service/main.go -o docs
