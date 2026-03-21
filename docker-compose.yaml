@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: avito-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT}:5432"
+
+  service:
+    build: .
+    command: ["/service"]
+    ports:
+      - "8080:8080"
+    env_file: .env
+    environment:
+      - PORT=${PORT}
+      - POSTGRES_HOST=avito-postgres
+      - TZ=Europe/Moscow
+    depends_on:
+      - postgres
+
+
+volumes:
+  pgdata:
