@@ -58,7 +58,7 @@ func (s *JWTProvider) Parse(_ context.Context, tokenString string) (*Principal, 
 		tokenString,
 		&Claims{},
 		func(token *jwt.Token) (any, error) {
-			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+			if token.Method != jwt.SigningMethodHS256 {
 				return nil, ErrInvalidToken
 			}
 

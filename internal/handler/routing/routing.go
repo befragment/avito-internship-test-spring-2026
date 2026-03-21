@@ -3,8 +3,8 @@ package routing
 import (
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
 	commonh "github.com/avito-internships/test-backend-1-befragment/internal/handler/common"
-	lmw "github.com/avito-internships/test-backend-1-befragment/internal/handler/middleware/logging"
 	amw "github.com/avito-internships/test-backend-1-befragment/internal/handler/middleware/auth"
+	lmw "github.com/avito-internships/test-backend-1-befragment/internal/handler/middleware/logging"
 	"github.com/go-chi/chi/v5"
 	httpSwagger "github.com/swaggo/http-swagger"
 )

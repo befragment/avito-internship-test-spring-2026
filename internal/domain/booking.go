@@ -19,3 +19,6 @@ var (
 func (b *Booking) Cancel() {
 	b.Status = BookingStatusCancelled
 }
+
+// TODO: добавить конструктор для Booking
+// монжо проверять, что (Booking.начало - Schedule.начало) % 30 == 0

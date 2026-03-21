@@ -18,13 +18,13 @@ import (
 	_ "github.com/avito-internships/test-backend-1-befragment/docs"
 	config "github.com/avito-internships/test-backend-1-befragment/internal/config"
 	dummyh "github.com/avito-internships/test-backend-1-befragment/internal/handler/auth/dummy"
+	room "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
 	routing "github.com/avito-internships/test-backend-1-befragment/internal/handler/routing"
 	dummyuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/auth/dummy"
 	jwtprovider "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
 	l "github.com/avito-internships/test-backend-1-befragment/pkg/logger/zap"
 	pathnorm "github.com/avito-internships/test-backend-1-befragment/pkg/routers/chi/normalizer"
 	shutdown "github.com/avito-internships/test-backend-1-befragment/pkg/shutdown"
-	room "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
 )
 
 func main() {

@@ -2,9 +2,11 @@ package middleware
 
 import (
 	"net/http"
+	"slices"
 	"strings"
 
 	"github.com/avito-internships/test-backend-1-befragment/internal/handler/utils"
+	jwtparse "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
 )
 
 func AuthMiddleware(tp tokenProvider, l logger) func(http.Handler) http.Handler {
@@ -65,8 +67,7 @@ func AuthMiddleware(tp tokenProvider, l logger) func(http.Handler) http.Handler 
 				r.URL.Path,
 			)
 
-
-			ctx := WithPrincipal(r.Context(), principal)
+			ctx := jwtparse.WithPrincipal(r.Context(), principal)
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	}
@@ -75,7 +76,7 @@ func AuthMiddleware(tp tokenProvider, l logger) func(http.Handler) http.Handler 
 func RequireAnyRole(l logger, roles ...string) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			principal, ok := PrincipalFromContext(r.Context())
+			principal, ok := jwtparse.PrincipalFromContext(r.Context())
 			if !ok {
 				l.Infof("authorization failed: no principal in context, method=%s path=%s", r.Method, r.URL.Path)
 				utils.RespondWithError(
@@ -87,11 +88,9 @@ func RequireAnyRole(l logger, roles ...string) func(http.Handler) http.Handler {
 				return
 			}
 
-			for _, role := range roles {
-				if principal.Role == role {
-					next.ServeHTTP(w, r)
-					return
-				}
+			if slices.Contains(roles, principal.Role) {
+				next.ServeHTTP(w, r)
+				return
 			}
 
 			l.Infof(

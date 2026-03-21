@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"context"
+
 	auth "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
 )
 
