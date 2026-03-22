@@ -38,7 +38,7 @@ func (h *BcryptHasher) Hash(_ context.Context, password string) (string, error) 
 	return string(hash), nil
 }
 
-func (h *BcryptHasher) Compare(_ context.Context, hash string, password string) error {
+func (h *BcryptHasher) Compare(_ context.Context, hash, password string) error {
 	if hash == "" || password == "" {
 		return ErrInvalidPassword
 	}

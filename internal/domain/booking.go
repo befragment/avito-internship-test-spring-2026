@@ -1,17 +1,20 @@
 package domain
 
-import "time"
+import (
+	"errors"
+	"time"
+)
 
 type Booking struct {
 	ID             string
-	SlotId         string
-	UserId         string
+	SlotID         string
+	UserID         string
 	Status         string
 	ConferenceLink string
 	CreatedAt      time.Time
 }
 
-var (
+const (
 	BookingStatusActive    = "active"
 	BookingStatusCancelled = "cancelled"
 )
@@ -19,6 +22,21 @@ var (
 func (b *Booking) Cancel() {
 	b.Status = BookingStatusCancelled
 }
+
+func NewBooking(ID, slotID, userID, status, conferenceLink string, createdAt time.Time) (Booking, error) {
+	if status != BookingStatusActive && status != BookingStatusCancelled {
+		return Booking{}, ErrInvalidBookingStatus
+	}
+
+	return Booking{
+		ID: ID, SlotID: slotID, UserID: userID, Status: status, 
+		ConferenceLink: conferenceLink, CreatedAt: createdAt,
+	}, nil
+}
+
+var (
+	ErrInvalidBookingStatus = errors.New("invalid booking status")
+)
 
 // TODO: добавить конструктор для Booking
 // монжо проверять, что (Booking.начало - Schedule.начало) % 30 == 0
