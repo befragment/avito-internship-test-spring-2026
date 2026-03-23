@@ -24,9 +24,9 @@ func (uc *BookingCreateUsecase) Create(ctx context.Context, slotID string, actor
 	if actor.Role != domain.RoleUser {
 		return domain.Booking{}, domain.ErrForbidden
 	}
-	
+
 	var res domain.Booking
-	err := uc.txmanager.InTransaction(ctx , func(ctx context.Context) error {
+	err := uc.txmanager.InTransaction(ctx, func(ctx context.Context) error {
 		now := uc.clock.Now()
 		slot, err := uc.slotrepo.GetByIDForUpdate(ctx, slotID)
 		if err != nil {

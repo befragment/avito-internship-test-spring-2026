@@ -127,7 +127,7 @@ func TestBookingCreateUsecase(t *testing.T) {
 				bookingRepo.EXPECT().
 					GetActiveBySlotID(gomock.Any(), slotID).
 					Return(domain.Booking{
-						ID:              "b-1",
+						ID:             "b-1",
 						SlotID:         slotID,
 						UserID:         "other-user",
 						Status:         domain.BookingStatusActive,
@@ -168,7 +168,7 @@ func TestBookingCreateUsecase(t *testing.T) {
 				uuidGen.EXPECT().New().Return(uuid)
 
 				wantBooking := domain.Booking{
-					ID:              uuid,
+					ID:             uuid,
 					SlotID:         slotID,
 					UserID:         actorUser.UserID,
 					Status:         domain.BookingStatusActive,
@@ -188,7 +188,7 @@ func TestBookingCreateUsecase(t *testing.T) {
 			expectations: func(t *testing.T, booking domain.Booking, err error) {
 				assert.NoError(t, err)
 				assert.Equal(t, domain.Booking{
-					ID:              uuid,
+					ID:             uuid,
 					SlotID:         slotID,
 					UserID:         actorUser.UserID,
 					Status:         domain.BookingStatusActive,
@@ -217,7 +217,7 @@ func TestBookingCreateUsecase(t *testing.T) {
 				uuidGen.EXPECT().New().Return(uuid)
 
 				wantBooking := domain.Booking{
-					ID:              uuid,
+					ID:             uuid,
 					SlotID:         slotID,
 					UserID:         actorUser.UserID,
 					Status:         domain.BookingStatusActive,
@@ -346,7 +346,7 @@ func TestBookingCreateUsecase(t *testing.T) {
 				uuidGen.EXPECT().New().Return(uuid)
 
 				wantBooking := domain.Booking{
-					ID:              uuid,
+					ID:             uuid,
 					SlotID:         slotID,
 					UserID:         actorUser.UserID,
 					Status:         domain.BookingStatusActive,
@@ -422,4 +422,3 @@ func TestBookingCreateUsecase(t *testing.T) {
 		})
 	}
 }
-

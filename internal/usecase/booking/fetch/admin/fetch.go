@@ -17,11 +17,24 @@ func NewFetchBookingAdminUsecase(br bookingRepository) *FetchBookingAdminUsecase
 
 func (uc *FetchBookingAdminUsecase) FetchMany(ctx context.Context, actor p.Principal, in FetchBookingsAdminIn) (FetchBookingsAdminOut, error) {
 	if actor.Role != domain.RoleAdmin {
-		return FetchBookingsAdminOut{}, domain.ErrNotAllowedToFetchBookings
+		return FetchBookingsAdminOut{}, domain.ErrForbidden
 	}
 
-	limit := in.Page
-	offset := (in.Page - 1) * in.PageSize
+	page := in.Page
+	if page <= 0 {
+		page = 1
+	}
+
+	pageSize := in.PageSize
+	if pageSize <= 0 {
+		pageSize = 20
+	}
+	if pageSize > 100 {
+		return FetchBookingsAdminOut{}, domain.ErrInvalidPagination
+	}
+
+	limit := pageSize
+	offset := (page - 1) * pageSize
 
 	bookings, total, err := uc.bookingrepo.GetAll(ctx, limit, offset)
 	if err != nil {

@@ -44,4 +44,5 @@ var (
 	ErrNotYourBooking            = errors.New("cannot cancel another user's booking")
 	ErrNotAllowedToFetchBookings = errors.New("only admin can view bookings")
 	ErrSlotAlreadyBooked         = errors.New("slot already has an active booking")
+	ErrInvalidPagination         = errors.New("invalid pagination")
 )
