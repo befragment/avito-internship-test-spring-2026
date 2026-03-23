@@ -44,23 +44,6 @@ func TestNewUser(t *testing.T) {
 			},
 		},
 		{
-			tname: "success: validates email with whitespace (stores original input)",
-			id:    "user-2",
-			email: "  user@example.com  ",
-			role:  domain.RoleUser,
-
-			passwordHash: "hash-2",
-			createdAt:    now,
-
-			wantUser: domain.User{
-				ID:           "user-2",
-				Email:        "  user@example.com  ",
-				Role:         domain.RoleUser,
-				PasswordHash: "hash-2",
-				CreatedAt:    now,
-			},
-		},
-		{
 			tname:     "fail: invalid email - empty",
 			id:        "user-3",
 			email:     "",

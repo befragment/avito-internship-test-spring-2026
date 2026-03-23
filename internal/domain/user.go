@@ -3,7 +3,6 @@ package domain
 import (
 	"errors"
 	"net/mail"
-	"strings"
 	"time"
 )
 
@@ -39,8 +38,6 @@ var (
 )
 
 func isValidEmail(email string) bool {
-	email = strings.TrimSpace(email)
-
 	if email == "" {
 		return false
 	}
