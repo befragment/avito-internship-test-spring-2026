@@ -34,7 +34,7 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 	}
 	user, err := h.uc.Register(ctx, req.Email, req.Password, req.Role)
 	if err != nil {
-		// TODO: handle these errors
+		handleRegisterError(w, err)
 		return
 	}
 	utils.RespondWithJSON(w, http.StatusCreated, toRegisterResponse(user))
@@ -60,8 +60,8 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	}
 	user, err := h.uc.Login(ctx, req.Email, req.Password)
 	if err != nil {
-		// TODO: handle these errors
+		handleLoginError(w, err)
 		return
 	}
-	utils.RespondWithJSON(w, http.StatusCreated, toLoginResponse(user))
+	utils.RespondWithJSON(w, http.StatusOK, toLoginResponse(user))
 }

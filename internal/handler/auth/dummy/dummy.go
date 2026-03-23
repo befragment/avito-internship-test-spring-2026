@@ -35,10 +35,8 @@ func (h *DummyAuthHandler) Authenticate(w http.ResponseWriter, r *http.Request) 
 
 	token, err := h.uc.GenerateToken(ctx, req.Role)
 	if err != nil {
-		// TODO: handle invalid role here
-		utils.RespondInternalServerError(w, err)
+		handleDummyLoginError(w, err)
 		return
 	}
-	resp := toTokenResponse(token)
-	utils.RespondWithJSON(w, http.StatusOK, resp)
+	utils.RespondWithJSON(w, http.StatusOK, toTokenResponse(token))
 }
