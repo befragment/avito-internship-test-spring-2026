@@ -14,4 +14,4 @@ func handleDummyLoginError(w http.ResponseWriter, err error) {
 	default:
 		utils.RespondInternalServerError(w, err)
 	}
-}	
+}
