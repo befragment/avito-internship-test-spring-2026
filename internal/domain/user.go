@@ -35,6 +35,7 @@ var (
 	ErrInvalidEmail       = errors.New("invalid email")
 	ErrInvalidRole        = errors.New("invalid role")
 	ErrNotAllowed         = errors.New("not allowed")
+	ErrUserNotFound       = errors.New("user not found")
 )
 
 func isValidEmail(email string) bool {

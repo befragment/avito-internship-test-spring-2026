@@ -19,7 +19,7 @@ func NewCreateRoomUsecase(rr roomRepository, ug uuidGen, clk clock) *CreateRoomU
 
 func (uc *CreateRoomUsecase) Create(ctx context.Context, in RoomCreateIn, actor p.Principal) (domain.Room, error) {
 	if actor.Role != domain.RoleAdmin {
-		return domain.Room{}, domain.ErrInvalidCredentials // TODO: fix
+		return domain.Room{}, domain.ErrInvalidRole
 	}
 
 	description := ""

@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
+	"github.com/avito-internships/test-backend-1-befragment/pkg/crypto/bcrypt"
 )
 
 type AuthUsecase struct {
@@ -36,12 +37,15 @@ func (uc *AuthUsecase) Register(ctx context.Context, email, password, role strin
 	if err == nil {
 		return domain.User{}, domain.ErrUserAlreadyExists
 	}
-	if !errors.Is(err, domain.ErrInvalidCredentials) {
+	if !errors.Is(err, domain.ErrUserNotFound) {
 		return domain.User{}, err
 	}
 
 	passwordHash, err := uc.passhasher.Hash(ctx, password)
 	if err != nil {
+		if errors.Is(err, bcrypt.ErrInvalidPassword) {
+			return domain.User{}, domain.ErrInvalidCredentials
+		}
 		return domain.User{}, err
 	}
 
@@ -53,12 +57,15 @@ func (uc *AuthUsecase) Register(ctx context.Context, email, password, role strin
 		passwordHash,
 		now,
 	)
+
 	if err != nil {
 		return domain.User{}, err
 	}
 
-	err = uc.userrepo.Create(ctx, user)
-	if err != nil {
+	if err := uc.userrepo.Create(ctx, user); err != nil {
+		if errors.Is(err, domain.ErrUserAlreadyExists) {
+			return domain.User{}, domain.ErrUserAlreadyExists
+		}
 		return domain.User{}, err
 	}
 
