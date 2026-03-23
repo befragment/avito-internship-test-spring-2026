@@ -1,6 +1,10 @@
 package entity
 
-import "time"
+import (
+	"time"
+
+	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
+)
 
 type UserDB struct {
 	ID           string    `db:"id"`
@@ -16,6 +20,16 @@ type RoomDB struct {
 	Description *string   `db:"description"`
 	Capacity    *int      `db:"capacity"`
 	CreatedAt   time.Time `db:"created_at"`
+}
+
+func (r *RoomDB) ToModel() domain.Room{
+	return domain.Room{
+		ID: r.ID,
+		Name: r.Name,
+		Description: *r.Description,
+		Capacity: *r.Capacity,
+		CreatedAt: r.CreatedAt,
+	}
 }
 
 type ScheduleDB struct {
