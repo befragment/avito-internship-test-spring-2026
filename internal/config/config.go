@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"time"
+	"strconv"
 
 	"github.com/joho/godotenv"
 )
@@ -18,10 +20,10 @@ type Config struct {
 	DBName     string
 	DBSSLMode  string
 
-	LogLevel string
+	LogLevel  string
 
-	TokenBucketCapacity   int
-	TokenBucketRefillRate int
+	JWTSecret  string
+	JWTTTLSecs time.Duration
 }
 
 func LoadConfig() (*Config, error) {
@@ -36,6 +38,8 @@ func LoadConfig() (*Config, error) {
 		DBName:     getEnv("POSTGRES_DB", "avito-test-2026-db"),
 		DBSSLMode:  getEnv("POSTGRES_SSLMODE", "disable"),
 		LogLevel:   getEnv("LOG_LEVEL", "info"),
+		JWTSecret:  getEnv("JWT_SECRET", "secret123"),
+		JWTTTLSecs: secondsStringToDuration(getEnv("JWTTL_SECONDS", "14440")),
 	}
 
 	cfg.Port = ":" + cfg.Port
@@ -54,18 +58,18 @@ func getEnv(key, defaultValue string) string {
 	return value
 }
 
-// func toInt(value string) int {
-// 	integer, err := strconv.Atoi(value)
-// 	if err != nil {
-// 		panic(fmt.Sprintf("invalid integer config value %q: %v", value, err))
-// 	}
-// 	return integer
-// }
+func toInt(value string) int {
+	integer, err := strconv.Atoi(value)
+	if err != nil {
+		panic(fmt.Sprintf("invalid integer config value %q: %v", value, err))
+	}
+	return integer
+}
 
-// func secondsStringToDuration(value string) time.Duration {
-// 	duration := toInt(value)
-// 	return time.Duration(duration) * time.Second
-// }
+func secondsStringToDuration(value string) time.Duration {
+	duration := toInt(value)
+	return time.Duration(duration) * time.Second
+}
 
 func (c *Config) PostgresDSN() string {
 	ssl := c.DBSSLMode

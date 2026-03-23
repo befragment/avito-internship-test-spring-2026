@@ -45,7 +45,7 @@ func main() {
 	// clock := clockprovider.NewClock()
 
 	pathNormalizer := pathnorm.NewChiPathNormalizer()
-	tokenProvider := jwtprovider.NewJWTProvider("123", 24*time.Hour) // TODO: remove hardcoded secret
+	tokenProvider := jwtprovider.NewJWTProvider(cfg.JWTSecret, cfg.JWTTTLSecs)
 
 	dummyAuthUsecase := dummyuc.NewDummyAuthUsecase(tokenProvider)
 	dummyAuthHandler := dummyh.NewDummyAuthHandler(dummyAuthUsecase)
