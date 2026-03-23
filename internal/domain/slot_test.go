@@ -17,13 +17,13 @@ func TestNewSlot(t *testing.T) {
 	invalidEnd := start.Add(31 * time.Minute)
 
 	tests := []struct {
-		tname       string
-		id          string
-		roomID      string
-		start       time.Time
-		end         time.Time
-		wantSlot    domain.Slot
-		wantErr     error
+		tname    string
+		id       string
+		roomID   string
+		start    time.Time
+		end      time.Time
+		wantSlot domain.Slot
+		wantErr  error
 	}{
 		{
 			tname:  "success: slot created with exact 30 minute window",
@@ -39,21 +39,21 @@ func TestNewSlot(t *testing.T) {
 			},
 		},
 		{
-			tname:   "fail: invalid room id",
-			id:      "slot-2",
-			roomID:  "",
-			start:   start,
-			end:     end,
-			wantErr: domain.ErrInvalidRoomID,
+			tname:    "fail: invalid room id",
+			id:       "slot-2",
+			roomID:   "",
+			start:    start,
+			end:      end,
+			wantErr:  domain.ErrInvalidRoomID,
 			wantSlot: domain.Slot{},
 		},
 		{
-			tname:   "fail: invalid time window",
-			id:      "slot-3",
-			roomID:  "room-3",
-			start:   start,
-			end:     invalidEnd,
-			wantErr: domain.ErrInvalidSlotTimeWindow,
+			tname:    "fail: invalid time window",
+			id:       "slot-3",
+			roomID:   "room-3",
+			start:    start,
+			end:      invalidEnd,
+			wantErr:  domain.ErrInvalidSlotTimeWindow,
 			wantSlot: domain.Slot{},
 		},
 	}
@@ -87,4 +87,3 @@ func TestNewSlot(t *testing.T) {
 		})
 	}
 }
-

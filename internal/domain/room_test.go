@@ -15,14 +15,14 @@ func TestNewRoom(t *testing.T) {
 	now := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
 
 	tests := []struct {
-		tname         string
-		id            string
-		name          string
-		description   string
-		capacity      int
-		
-		wantRoom      domain.Room
-		wantErr       error
+		tname       string
+		id          string
+		name        string
+		description string
+		capacity    int
+
+		wantRoom domain.Room
+		wantErr  error
 	}{
 		{
 			tname:       "success: room created with capacity 0",
@@ -92,4 +92,3 @@ func TestNewRoom(t *testing.T) {
 		})
 	}
 }
-

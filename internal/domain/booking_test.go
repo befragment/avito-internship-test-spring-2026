@@ -23,12 +23,12 @@ func TestNewBooking(t *testing.T) {
 		status         string
 		conferenceLink string
 
-		wantBooking    domain.Booking
-		wantErr        error
+		wantBooking domain.Booking
+		wantErr     error
 	}{
 		{
-			tname:           "success: active booking created",
-			id:              "booking-1",
+			tname:          "success: active booking created",
+			id:             "booking-1",
 			slotID:         "slot-1",
 			userID:         "user-1",
 			status:         domain.BookingStatusActive,
@@ -43,8 +43,8 @@ func TestNewBooking(t *testing.T) {
 			},
 		},
 		{
-			tname:           "success: cancelled booking created",
-			id:              "booking-2",
+			tname:          "success: cancelled booking created",
+			id:             "booking-2",
 			slotID:         "slot-2",
 			userID:         "user-2",
 			status:         domain.BookingStatusCancelled,
@@ -59,12 +59,12 @@ func TestNewBooking(t *testing.T) {
 			},
 		},
 		{
-			tname:     "fail: invalid booking status",
-			id:        "booking-3",
-			slotID:    "slot-3",
-			userID:    "user-3",
-			status:    "pending",
-			wantErr:   domain.ErrInvalidBookingStatus,
+			tname:       "fail: invalid booking status",
+			id:          "booking-3",
+			slotID:      "slot-3",
+			userID:      "user-3",
+			status:      "pending",
+			wantErr:     domain.ErrInvalidBookingStatus,
 			wantBooking: domain.Booking{},
 		},
 	}
@@ -150,4 +150,3 @@ func TestBookingCancel(t *testing.T) {
 		})
 	}
 }
-

@@ -16,14 +16,14 @@ func TestNewSchedule(t *testing.T) {
 	end := start.Add(60 * time.Minute) // multiple of 30 minutes
 
 	tests := []struct {
-		tname         string
-		id            string
-		roomID        string
-		daysOfWeek    []int
-		start         time.Time
-		end           time.Time
-		wantSchedule  domain.Schedule
-		wantErr       error
+		tname        string
+		id           string
+		roomID       string
+		daysOfWeek   []int
+		start        time.Time
+		end          time.Time
+		wantSchedule domain.Schedule
+		wantErr      error
 	}{
 		{
 			tname:      "success: valid schedule created",
@@ -41,53 +41,53 @@ func TestNewSchedule(t *testing.T) {
 			},
 		},
 		{
-			tname:      "fail: invalid room id",
-			id:         "schedule-2",
-			roomID:     "",
-			daysOfWeek: []int{1, 2},
-			start:      start,
-			end:        end,
-			wantErr:    domain.ErrInvalidRoomID,
+			tname:        "fail: invalid room id",
+			id:           "schedule-2",
+			roomID:       "",
+			daysOfWeek:   []int{1, 2},
+			start:        start,
+			end:          end,
+			wantErr:      domain.ErrInvalidRoomID,
 			wantSchedule: domain.Schedule{},
 		},
 		{
-			tname:      "fail: invalid days range - empty",
-			id:         "schedule-3",
-			roomID:     "room-3",
-			daysOfWeek: []int{},
-			start:      start,
-			end:        end,
-			wantErr:    domain.ErrInvalidScheduleDaysRange,
+			tname:        "fail: invalid days range - empty",
+			id:           "schedule-3",
+			roomID:       "room-3",
+			daysOfWeek:   []int{},
+			start:        start,
+			end:          end,
+			wantErr:      domain.ErrInvalidScheduleDaysRange,
 			wantSchedule: domain.Schedule{},
 		},
 		{
-			tname:      "fail: invalid days range - out of range",
-			id:         "schedule-4",
-			roomID:     "room-4",
-			daysOfWeek: []int{0, 1, 2},
-			start:      start,
-			end:        end,
-			wantErr:    domain.ErrInvalidScheduleDaysRange,
+			tname:        "fail: invalid days range - out of range",
+			id:           "schedule-4",
+			roomID:       "room-4",
+			daysOfWeek:   []int{0, 1, 2},
+			start:        start,
+			end:          end,
+			wantErr:      domain.ErrInvalidScheduleDaysRange,
 			wantSchedule: domain.Schedule{},
 		},
 		{
-			tname:      "fail: invalid schedule window - start not before end",
-			id:         "schedule-5",
-			roomID:     "room-5",
-			daysOfWeek: []int{1, 2},
-			start:      end,
-			end:        end,
-			wantErr:    domain.ErrInvalidScheduleWindow,
+			tname:        "fail: invalid schedule window - start not before end",
+			id:           "schedule-5",
+			roomID:       "room-5",
+			daysOfWeek:   []int{1, 2},
+			start:        end,
+			end:          end,
+			wantErr:      domain.ErrInvalidScheduleWindow,
 			wantSchedule: domain.Schedule{},
 		},
 		{
-			tname:      "fail: invalid schedule window - duration not multiple of 30 minutes",
-			id:         "schedule-6",
-			roomID:     "room-6",
-			daysOfWeek: []int{1, 2},
-			start:      start,
-			end:        start.Add(45 * time.Minute),
-			wantErr:    domain.ErrInvalidScheduleWindow,
+			tname:        "fail: invalid schedule window - duration not multiple of 30 minutes",
+			id:           "schedule-6",
+			roomID:       "room-6",
+			daysOfWeek:   []int{1, 2},
+			start:        start,
+			end:          start.Add(45 * time.Minute),
+			wantErr:      domain.ErrInvalidScheduleWindow,
 			wantSchedule: domain.Schedule{},
 		},
 	}
@@ -127,4 +127,3 @@ func TestNewSchedule(t *testing.T) {
 		})
 	}
 }
-
