@@ -10,7 +10,6 @@ const (
 	ErrCodeForbidden      = "FORBIDDEN"
 	ErrCodeInvalidRequest = "INVALID_REQUEST"
 	ErrCodeInternal       = "INTERNAL_ERROR"
-	ErrInternalServer     = "internal server error"
 )
 
 type ErrorBody struct {
@@ -36,24 +35,24 @@ func RespondBadRequest(w http.ResponseWriter, message string) {
 }
 
 func RespondUnauthorized(w http.ResponseWriter, message string) {
-	RespondWithError(w, http.StatusUnauthorized, "UNAUTHORIZED", message)
+	RespondWithError(w, http.StatusUnauthorized, ErrCodeUnauthorized, message)
 }
 
 func RespondForbidden(w http.ResponseWriter, message string) {
-	RespondWithError(w, http.StatusForbidden, "FORBIDDEN", message)
+	RespondWithError(w, http.StatusForbidden, ErrCodeForbidden, message)
 }
 
-func RespondNotFound(w http.ResponseWriter, message string) {
-	RespondWithError(w, http.StatusNotFound, "NOT_FOUND", message)
-}
+// func RespondNotFound(w http.ResponseWriter, message string) {
+// 	RespondWithError(w, http.StatusNotFound, "NOT_FOUND", message)
+// }
 
-func RespondConflict(w http.ResponseWriter, message string) {
-	RespondWithError(w, http.StatusConflict, "CONFLICT", message)
-}
+// func RespondConflict(w http.ResponseWriter, message string) {
+// 	RespondWithError(w, http.StatusConflict, "CONFLICT", message)
+// }
 
 func RespondInternalServerError(w http.ResponseWriter, err error) {
 	if err != nil {
 		log.Printf("internal server error: %v", err)
 	}
-	RespondWithError(w, http.StatusInternalServerError, ErrCodeInternal, ErrInternalServer)
+	RespondWithError(w, http.StatusInternalServerError, ErrCodeInternal, ErrCodeInternal)
 }

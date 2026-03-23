@@ -7,14 +7,14 @@ import (
 )
 
 type RequestRegister struct {
-	Email    string `json:"email"`
-	Password string `json:"password"`
-	Role     string `json:"role"`
+	Email    string `json:"email" example:"user@example.com" format:"email"`
+	Password string `json:"password" example:"password123"`
+	Role     string `json:"role" example:"user" enums:"admin,user"`
 }
 
 type RequestLogin struct {
-	Email    string `json:"email"`
-	Password string `json:"password"`
+	Email    string `json:"email" example:"user@example.com" format:"email"`
+	Password string `json:"password" example:"password123"`
 }
 
 type ResponseRegister struct {
@@ -28,8 +28,8 @@ type ResponseLogin struct {
 type UserResponse struct {
 	ID        string `json:"id"`
 	Email     string `json:"email"`
-	Role      string `json:"role"`
-	CreatedAt string `json:"createdAt"`
+	Role      string `json:"role" enums:"admin,user" example:"user"`
+	CreatedAt string `json:"createdAt" example:"2026-03-23T00:00:00Z"`
 }
 
 func toRegisterResponse(user domain.User) ResponseRegister {

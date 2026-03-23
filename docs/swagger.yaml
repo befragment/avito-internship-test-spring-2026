@@ -1,5 +1,57 @@
 basePath: /
 definitions:
+  auth.RequestLogin:
+    properties:
+      email:
+        example: user@example.com
+        format: email
+        type: string
+      password:
+        example: password123
+        type: string
+    type: object
+  auth.RequestRegister:
+    properties:
+      email:
+        example: user@example.com
+        format: email
+        type: string
+      password:
+        example: password123
+        type: string
+      role:
+        enum:
+        - admin
+        - user
+        example: user
+        type: string
+    type: object
+  auth.ResponseLogin:
+    properties:
+      token:
+        type: string
+    type: object
+  auth.ResponseRegister:
+    properties:
+      user:
+        $ref: '#/definitions/auth.UserResponse'
+    type: object
+  auth.UserResponse:
+    properties:
+      createdAt:
+        example: "2026-03-23T00:00:00Z"
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      role:
+        enum:
+        - admin
+        - user
+        example: user
+        type: string
+    type: object
   dummy.DummyLoginRequest:
     properties:
       role:
@@ -105,6 +157,68 @@ paths:
           schema:
             $ref: '#/definitions/utils.ErrorResponse'
       summary: Получить тестовый JWT по роли
+      tags:
+      - Auth
+  /login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: login payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RequestLogin'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.ResponseLogin'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Авторизация по email и паролю
+      tags:
+      - Auth
+  /register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: registration payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RequestRegister'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/auth.ResponseRegister'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Регистрация пользователя
       tags:
       - Auth
   /rooms/create:
