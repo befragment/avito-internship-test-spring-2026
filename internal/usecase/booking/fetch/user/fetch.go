@@ -9,17 +9,21 @@ import (
 
 type FetchBookingsUserUsecase struct {
 	bookingrepo bookingRepository
+	clock       clock
 }
 
-func NewFetchBookingsUserUsecase(br bookingRepository) *FetchBookingsUserUsecase {
-	return &FetchBookingsUserUsecase{bookingrepo: br}
+func NewFetchBookingsUserUsecase(br bookingRepository, clock clock) *FetchBookingsUserUsecase {
+	return &FetchBookingsUserUsecase{bookingrepo: br, clock: clock}
 }
 
 func (uc *FetchBookingsUserUsecase) FetchMany(ctx context.Context, actor p.Principal) ([]domain.Booking, error) {
 	if actor.Role != domain.RoleUser {
-		return nil, domain.ErrNotAllowedToFetchBookings
+		return nil, domain.ErrForbidden
 	}
-	bookings, err := uc.bookingrepo.GetManyByUserID(ctx, actor.UserID)
+
+	now := uc.clock.Now()
+
+	bookings, err := uc.bookingrepo.GetUpcomingByUserID(ctx, actor.UserID, now)
 	if err != nil {
 		return nil, err
 	}

@@ -17,6 +17,10 @@ func NewBookingCancelUsecase(br bookingRepository) *BookingCancelUsecase {
 }
 
 func (uc *BookingCancelUsecase) Cancel(ctx context.Context, bookingID string, actor p.Principal) (domain.Booking, error) {
+	if actor.Role != domain.RoleUser {
+		return domain.Booking{}, domain.ErrForbidden
+	}
+
 	booking, err := uc.bookingrepo.GetByID(ctx, bookingID)
 	if err != nil {
 		if errors.Is(err, domain.ErrBookingNotFound) {
@@ -29,9 +33,11 @@ func (uc *BookingCancelUsecase) Cancel(ctx context.Context, bookingID string, ac
 		return domain.Booking{}, domain.ErrNotYourBooking
 	}
 
-	booking.Cancel()
-	if err = uc.bookingrepo.Update(ctx, booking); err != nil {
-		return domain.Booking{}, err
+	changed := booking.Cancel()
+	if changed {
+		if err := uc.bookingrepo.Update(ctx, booking); err != nil {
+			return domain.Booking{}, err
+		}
 	}
 
 	return booking, nil

@@ -19,8 +19,12 @@ const (
 	BookingStatusCancelled = "cancelled"
 )
 
-func (b *Booking) Cancel() {
+func (b *Booking) Cancel() bool {
+	if b.Status == BookingStatusCancelled {
+		return false
+	}
 	b.Status = BookingStatusCancelled
+	return true
 }
 
 func NewBooking(ID, slotID, userID, status, conferenceLink string, createdAt time.Time) (Booking, error) {

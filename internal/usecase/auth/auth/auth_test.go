@@ -419,11 +419,11 @@ func TestAuthUsecase_Login(t *testing.T) {
 					GetByEmail(gomock.Any(), "user@email.ru").
 					Return(
 						domain.User{
-							ID:            "uuid-1",
-							Email:         "user@email.ru",
-							Role:          domain.RoleUser,
+							ID:           "uuid-1",
+							Email:        "user@email.ru",
+							Role:         domain.RoleUser,
 							PasswordHash: "pass-hash",
-							CreatedAt:     time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC),
+							CreatedAt:    time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC),
 						},
 						nil,
 					)
@@ -507,11 +507,11 @@ func TestAuthUsecase_Login(t *testing.T) {
 					GetByEmail(gomock.Any(), "user@email.ru").
 					Return(
 						domain.User{
-							ID:            "uuid-1",
-							Email:         "user@email.ru",
-							Role:          domain.RoleUser,
+							ID:           "uuid-1",
+							Email:        "user@email.ru",
+							Role:         domain.RoleUser,
 							PasswordHash: "pass-hash",
-							CreatedAt:     time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC),
+							CreatedAt:    time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC),
 						},
 						nil,
 					)
@@ -544,11 +544,11 @@ func TestAuthUsecase_Login(t *testing.T) {
 					GetByEmail(gomock.Any(), "user@email.ru").
 					Return(
 						domain.User{
-							ID:            "uuid-1",
-							Email:         "user@email.ru",
-							Role:          domain.RoleUser,
+							ID:           "uuid-1",
+							Email:        "user@email.ru",
+							Role:         domain.RoleUser,
 							PasswordHash: "pass-hash",
-							CreatedAt:     time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC),
+							CreatedAt:    time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC),
 						},
 						nil,
 					)
