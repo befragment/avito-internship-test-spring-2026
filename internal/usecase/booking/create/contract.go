@@ -1,3 +1,4 @@
+//go:generate mockgen -source ${GOFILE} -package ${GOPACKAGE}_test -destination mocks_test.go
 package create
 
 import (
@@ -22,4 +23,8 @@ type uuidGen interface {
 
 type clock interface {
 	Now() time.Time
+}
+
+type txmanager interface {
+	InTransaction(ctx context.Context, fn func(ctx context.Context) error) error
 }

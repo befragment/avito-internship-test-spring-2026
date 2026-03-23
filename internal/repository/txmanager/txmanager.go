@@ -1,0 +1,56 @@
+package txmanager
+
+import (
+	"context"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+type txKey struct{}
+
+type Manager interface {
+	InTransaction(ctx context.Context, fn func(ctx context.Context) error) error
+	GetConn(ctx context.Context) Connection
+}
+
+type manager struct {
+	pool *pgxpool.Pool
+}
+
+func NewManager(pool *pgxpool.Pool) Manager {
+	return &manager{pool: pool}
+}
+
+func (m *manager) InTransaction(ctx context.Context, fn func(ctx context.Context) error) (err error) {
+	tx, err := m.pool.BeginTx(ctx, pgx.TxOptions{})
+	if err != nil {
+		return err
+	}
+
+	defer func() {
+		if p := recover(); p != nil {
+			_ = tx.Rollback(ctx)
+			panic(p)
+		}
+
+		if err != nil {
+			_ = tx.Rollback(ctx)
+			return
+		}
+
+		err = tx.Commit(ctx)
+	}()
+
+	ctxWithTx := context.WithValue(ctx, txKey{}, tx)
+	err = fn(ctxWithTx)
+	return err
+}
+
+func (m *manager) GetConn(ctx context.Context) Connection {
+	tx, ok := ctx.Value(txKey{}).(pgx.Tx)
+	if ok && tx != nil {
+		return tx
+	}
+	return m.pool
+}
