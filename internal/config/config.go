@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"net/url"
 	"os"
-	"time"
 	"strconv"
+	"time"
 
 	"github.com/joho/godotenv"
 )
@@ -20,7 +20,7 @@ type Config struct {
 	DBName     string
 	DBSSLMode  string
 
-	LogLevel  string
+	LogLevel string
 
 	JWTSecret  string
 	JWTTTLSecs time.Duration

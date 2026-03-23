@@ -1,7 +1,7 @@
 package create
 
 type RoomCreateIn struct {
-	Name string
+	Name        string
 	Description *string
-	Capacity *int
+	Capacity    *int
 }

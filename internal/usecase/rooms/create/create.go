@@ -34,13 +34,13 @@ func (uc *CreateRoomUsecase) Create(ctx context.Context, in RoomCreateIn, actor 
 
 	now := uc.clock.Now()
 	room, err := domain.NewRoom(
-		uc.uuidg.New(), in.Name, description, 
+		uc.uuidg.New(), in.Name, description,
 		capacity, now,
 	)
 	if err != nil {
 		return domain.Room{}, err
 	}
-	
+
 	err = uc.roomrepo.Create(ctx, room)
 	if err != nil {
 		return domain.Room{}, err

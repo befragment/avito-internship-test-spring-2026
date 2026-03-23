@@ -9,4 +9,3 @@ import (
 type bookingRepository interface {
 	GetManyByUserID(ctx context.Context, userID string) ([]domain.Booking, error)
 }
-

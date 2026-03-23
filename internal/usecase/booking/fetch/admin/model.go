@@ -8,6 +8,6 @@ type FetchBookingsAdminIn struct {
 }
 
 type FetchBookingsAdminOut struct {
-	Total int
+	Total    int
 	Bookings []domain.Booking
 }

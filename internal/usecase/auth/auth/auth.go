@@ -8,15 +8,27 @@ import (
 )
 
 type AuthUsecase struct {
-	uuidg      uuidGen
 	userrepo   userRepository
 	passhasher passwordHasher
+	uuidg      uuidGen
 	jwtp       jwtprovider
 	clock      clock
 }
 
-func NewAuthUseCase(ur userRepository, ph passwordHasher) *AuthUsecase {
-	return &AuthUsecase{userrepo: ur, passhasher: ph}
+func NewAuthUseCase(
+	ur userRepository,
+	ph passwordHasher,
+	ug uuidGen,
+	jp jwtprovider,
+	clk clock,
+) *AuthUsecase {
+	return &AuthUsecase{
+		userrepo:   ur,
+		passhasher: ph,
+		uuidg:      ug,
+		jwtp:       jp,
+		clock:      clk,
+	}
 }
 
 func (uc *AuthUsecase) Register(ctx context.Context, email, password, role string) (domain.User, error) {

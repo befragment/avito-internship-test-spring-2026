@@ -29,7 +29,7 @@ func (uc *FetchBookingAdminUsecase) FetchMany(ctx context.Context, actor p.Princ
 	}
 
 	return FetchBookingsAdminOut{
-		Total: total,
+		Total:    total,
 		Bookings: bookings,
 	}, nil
 }

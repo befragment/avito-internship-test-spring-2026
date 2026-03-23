@@ -24,7 +24,7 @@ func (uc *BookingCancelUsecase) Cancel(ctx context.Context, bookingID string, ac
 		}
 		return domain.Booking{}, err
 	}
-	
+
 	if booking.UserID != actor.UserID {
 		return domain.Booking{}, domain.ErrNotYourBooking
 	}

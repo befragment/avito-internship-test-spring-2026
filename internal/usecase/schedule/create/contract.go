@@ -2,7 +2,6 @@ package create
 
 import (
 	"context"
-	"time"
 
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
 )
@@ -14,8 +13,4 @@ type scheduleRepository interface {
 
 type uuidGen interface {
 	New() string
-}
-
-type clock interface {
-	Now() time.Time
 }
