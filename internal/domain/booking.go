@@ -29,13 +29,17 @@ func NewBooking(ID, slotID, userID, status, conferenceLink string, createdAt tim
 	}
 
 	return Booking{
-		ID: ID, SlotID: slotID, UserID: userID, Status: status, 
+		ID: ID, SlotID: slotID, UserID: userID, Status: status,
 		ConferenceLink: conferenceLink, CreatedAt: createdAt,
 	}, nil
 }
 
 var (
-	ErrInvalidBookingStatus = errors.New("invalid booking status")
+	ErrBookingNotFound           = errors.New("booking not found")
+	ErrInvalidBookingStatus      = errors.New("invalid booking status")
+	ErrNotYourBooking            = errors.New("cannot cancel another user's booking")
+	ErrNotAllowedToFetchBookings = errors.New("only admin can view bookings")
+	ErrSlotAlreadyBooked         = errors.New("slot already has an active booking")
 )
 
 // TODO: добавить конструктор для Booking

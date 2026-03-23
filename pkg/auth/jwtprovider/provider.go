@@ -1,4 +1,4 @@
-package auth
+package jwtprovider
 
 import (
 	"context"
@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/avito-internships/test-backend-1-befragment/pkg/auth/principal"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -31,7 +32,7 @@ func NewJWTProvider(secret string, ttl time.Duration) *JWTProvider {
 	}
 }
 
-func (s *JWTProvider) Generate(_ context.Context, userID string, role string) (string, error) {
+func (s *JWTProvider) Generate(_ context.Context, userID, role string) (string, error) {
 	now := time.Now().UTC()
 
 	claims := Claims{
@@ -53,7 +54,7 @@ func (s *JWTProvider) Generate(_ context.Context, userID string, role string) (s
 	return signedToken, nil
 }
 
-func (s *JWTProvider) Parse(_ context.Context, tokenString string) (*Principal, error) {
+func (s *JWTProvider) Parse(_ context.Context, tokenString string) (*principal.Principal, error) {
 	token, err := jwt.ParseWithClaims(
 		tokenString,
 		&Claims{},
@@ -79,7 +80,7 @@ func (s *JWTProvider) Parse(_ context.Context, tokenString string) (*Principal, 
 		return nil, ErrInvalidToken
 	}
 
-	return &Principal{
+	return &principal.Principal{
 		UserID: claims.UserID,
 		Role:   claims.Role,
 	}, nil

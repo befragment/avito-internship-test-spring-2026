@@ -29,9 +29,13 @@ func NewSchedule(ID, roomID string, daysOfWeek []int, start, end time.Time) (Sch
 var (
 	ErrInvalidScheduleDaysRange = errors.New("invalid days range")
 	ErrInvalidScheduleWindow    = errors.New("invalid schedule window")
+	ErrScheduleAlreadyExists    = errors.New("schedule already exists for this room")
 )
 
 func validateDaysOfWeek(days []int) bool {
+	if len(days) == 0 {
+		return false
+	}
 	for _, dayNum := range days {
 		if dayNum < 1 || dayNum > 7 {
 			return false

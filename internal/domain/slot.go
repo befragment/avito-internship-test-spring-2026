@@ -24,4 +24,6 @@ func NewSlot(ID, roomID string, start, end time.Time) (Slot, error) {
 
 var (
 	ErrInvalidSlotTimeWindow = errors.New("invalid time slot window")
+	ErrSlotNotFound          = errors.New("slot not found")
+	ErrSlotInPast            = errors.New("slot is in the past")
 )

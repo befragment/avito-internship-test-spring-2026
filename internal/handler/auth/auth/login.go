@@ -17,7 +17,7 @@ func NewAuthHandler(uc authUsecase) *AuthHandler {
 
 func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
-	var req requestRegister
+	var req RequestRegister
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		utils.RespondWithError(w, http.StatusBadRequest, utils.ErrCodeInvalidRequest, err.Error())
 		return
@@ -32,7 +32,7 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 
 func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
-	var req requestLogin
+	var req RequestLogin
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		utils.RespondWithError(w, http.StatusBadRequest, utils.ErrCodeInvalidRequest, err.Error())
 		return

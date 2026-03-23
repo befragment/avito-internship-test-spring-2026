@@ -15,6 +15,40 @@ definitions:
         example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
         type: string
     type: object
+  room.CreateRoomBody:
+    properties:
+      capacity:
+        type: integer
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  room.CreateRoomResponse:
+    properties:
+      room:
+        $ref: '#/definitions/room.RoomItem'
+    type: object
+  room.ListRoomsResponse:
+    properties:
+      rooms:
+        items:
+          $ref: '#/definitions/room.RoomItem'
+        type: array
+    type: object
+  room.RoomItem:
+    properties:
+      capacity:
+        type: integer
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
   utils.ErrorBody:
     properties:
       code:
@@ -73,6 +107,67 @@ paths:
       summary: Получить тестовый JWT по роли
       tags:
       - Auth
+  /rooms/create:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: данные переговорки
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/room.CreateRoomBody'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/room.CreateRoomResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать переговорку (только admin)
+      tags:
+      - Rooms
+  /rooms/list:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/room.ListRoomsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Список переговорок (admin и user)
+      tags:
+      - Rooms
 securityDefinitions:
   BearerAuth:
     in: header

@@ -3,11 +3,11 @@ package middleware
 import (
 	"context"
 
-	auth "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
+	"github.com/avito-internships/test-backend-1-befragment/pkg/auth/principal"
 )
 
 type tokenProvider interface {
-	Parse(ctx context.Context, token string) (*auth.Principal, error)
+	Parse(ctx context.Context, token string) (*principal.Principal, error)
 }
 
 type logger interface {

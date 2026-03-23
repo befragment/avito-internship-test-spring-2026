@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/avito-internships/test-backend-1-befragment/internal/handler/utils"
-	jwtparse "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
+	jwtparse "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
 )
 
 func AuthMiddleware(tp tokenProvider, l logger) func(http.Handler) http.Handler {

@@ -2,14 +2,17 @@ package auth
 
 import (
 	"context"
-	// "errors"
+	"errors"
 
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
 )
 
 type AuthUsecase struct {
-	userrepo userRepository
+	uuidg      uuidGen
+	userrepo   userRepository
 	passhasher passwordHasher
+	jwtp       jwtprovider
+	clock      clock
 }
 
 func NewAuthUseCase(ur userRepository, ph passwordHasher) *AuthUsecase {
@@ -17,11 +20,56 @@ func NewAuthUseCase(ur userRepository, ph passwordHasher) *AuthUsecase {
 }
 
 func (uc *AuthUsecase) Register(ctx context.Context, email, password, role string) (domain.User, error) {
-	// user, err := uc.userrepo.GetByEmail(ctx, email)
-	// if err != nil {
-	// 	if errors.Is(err, domain.ErrUserNotFound) {
-	// 		return domain.User{}, domain.ErrUserNotFound
-	// 	}
-	// }
-	return domain.User{}, nil
+	_, err := uc.userrepo.GetByEmail(ctx, email)
+	if err == nil {
+		return domain.User{}, domain.ErrUserAlreadyExists
+	}
+	if !errors.Is(err, domain.ErrInvalidCredentials) {
+		return domain.User{}, err
+	}
+
+	passwordHash, err := uc.passhasher.Hash(ctx, password)
+	if err != nil {
+		return domain.User{}, err
+	}
+
+	now := uc.clock.Now()
+	user, err := domain.NewUser(
+		uc.uuidg.New(),
+		email,
+		role,
+		passwordHash,
+		now,
+	)
+	if err != nil {
+		return domain.User{}, err
+	}
+
+	err = uc.userrepo.Create(ctx, user)
+	if err != nil {
+		return domain.User{}, err
+	}
+
+	return user, nil
+}
+
+func (uc *AuthUsecase) Login(ctx context.Context, email, password string) (string, error) {
+	user, err := uc.userrepo.GetByEmail(ctx, email)
+	if err != nil {
+		if errors.Is(err, domain.ErrInvalidCredentials) {
+			return "", domain.ErrInvalidCredentials
+		}
+		return "", err
+	}
+
+	err = uc.passhasher.Compare(ctx, user.PasswordHash, password)
+	if err != nil {
+		return "", domain.ErrInvalidCredentials
+	}
+
+	token, err := uc.jwtp.Generate(user.ID, user.Role)
+	if err != nil {
+		return "", err
+	}
+	return token, nil
 }

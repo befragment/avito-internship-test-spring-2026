@@ -8,11 +8,11 @@ import (
 )
 
 type User struct {
-	ID        		string
-	Email     		string
-	Role      		string
-	PasswordHash 	string
-	CreatedAt 		time.Time
+	ID           string
+	Email        string
+	Role         string
+	PasswordHash string
+	CreatedAt    time.Time
 }
 
 const (
@@ -20,20 +20,22 @@ const (
 	RoleUser  = "user"
 )
 
-func NewUser(ID string, email string, role string, createdAt time.Time) (User, error) {
+func NewUser(ID, email, role, passwordHash string, createdAt time.Time) (User, error) {
 	if !isValidEmail(email) {
 		return User{}, ErrInvalidEmail
 	}
 	if role != RoleAdmin && role != RoleUser {
 		return User{}, ErrInvalidRole
 	}
-	return User{ID: ID, Email: email, Role: role, CreatedAt: createdAt}, nil
+	return User{ID: ID, Email: email, Role: role, PasswordHash: passwordHash, CreatedAt: createdAt}, nil
 }
 
 var (
-	ErrUserNotFound = errors.New("user not found")
-	ErrInvalidEmail = errors.New("invalid email")
-	ErrInvalidRole  = errors.New("invalid role")
+	ErrInvalidCredentials = errors.New("invalid credentials")
+	ErrUserAlreadyExists  = errors.New("user already exists")
+	ErrInvalidEmail       = errors.New("invalid email")
+	ErrInvalidRole        = errors.New("invalid role")
+	ErrNotAllowed         = errors.New("not allowed")
 )
 
 func isValidEmail(email string) bool {

@@ -18,10 +18,11 @@ import (
 	_ "github.com/avito-internships/test-backend-1-befragment/docs"
 	config "github.com/avito-internships/test-backend-1-befragment/internal/config"
 	dummyh "github.com/avito-internships/test-backend-1-befragment/internal/handler/auth/dummy"
-	room "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
+	// room "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
 	routing "github.com/avito-internships/test-backend-1-befragment/internal/handler/routing"
 	dummyuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/auth/dummy"
-	jwtprovider "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
+	jwtprovider "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
+	// clockprovider "github.com/avito-internships/test-backend-1-befragment/pkg/clock"
 	l "github.com/avito-internships/test-backend-1-befragment/pkg/logger/zap"
 	pathnorm "github.com/avito-internships/test-backend-1-befragment/pkg/routers/chi/normalizer"
 	shutdown "github.com/avito-internships/test-backend-1-befragment/pkg/shutdown"
@@ -41,15 +42,16 @@ func main() {
 	}
 	logger.Info(cfg.Port)
 
+	// clock := clockprovider.NewClock()
+
 	pathNormalizer := pathnorm.NewChiPathNormalizer()
 	tokenProvider := jwtprovider.NewJWTProvider("123", 24*time.Hour) // TODO: remove hardcoded secret
 
 	dummyAuthUsecase := dummyuc.NewDummyAuthUsecase(tokenProvider)
 	dummyAuthHandler := dummyh.NewDummyAuthHandler(dummyAuthUsecase)
 
-	roomsHandler := room.NewHandler()
 
-	router := routing.Router(logger, tokenProvider, pathNormalizer, dummyAuthHandler, roomsHandler)
+	router := routing.Router(logger, tokenProvider, pathNormalizer, dummyAuthHandler, nil)
 	logger.Info("Starting service...")
 	go startServer(ctx, cfg.Port, router, logger)
 	<-ctx.Done()

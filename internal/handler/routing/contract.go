@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	auth "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwt"
+	"github.com/avito-internships/test-backend-1-befragment/pkg/auth/principal"
 )
 
 type dummyAuthHandler interface {
@@ -13,10 +13,11 @@ type dummyAuthHandler interface {
 
 type roomsHandler interface {
 	List(w http.ResponseWriter, r *http.Request)
+	Create(w http.ResponseWriter, r *http.Request)
 }
 
 type tokenProvider interface {
-	Parse(ctx context.Context, token string) (*auth.Principal, error)
+	Parse(ctx context.Context, token string) (*principal.Principal, error)
 }
 
 type pathNormalizer interface {
