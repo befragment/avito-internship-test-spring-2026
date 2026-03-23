@@ -40,7 +40,7 @@ func (h *RoomHandler) List(w http.ResponseWriter, r *http.Request) {
 
 	rooms, err := h.fetchUC.Fetch(ctx, *p)
 	if err != nil {
-		if errors.Is(err, domain.ErrNotAllowed) {
+		if errors.Is(err, domain.ErrForbidden) {
 			utils.RespondForbidden(w, err.Error())
 			return
 		}

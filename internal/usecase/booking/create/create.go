@@ -21,7 +21,7 @@ func NewBookingCreateUsecase(br bookingRepository, sr slotRepository, ug uuidGen
 
 func (uc *BookingCreateUsecase) Create(ctx context.Context, slotID string, actor p.Principal) (domain.Booking, error) {
 	if actor.Role != domain.RoleUser {
-		return domain.Booking{}, domain.ErrNotAllowed
+		return domain.Booking{}, domain.ErrForbidden
 	}
 
 	now := uc.clock.Now()

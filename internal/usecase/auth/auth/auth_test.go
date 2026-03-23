@@ -159,11 +159,11 @@ func TestAuthUsecase_Register(t *testing.T) {
 				passhasher.
 					EXPECT().
 					Hash(gomock.Any(), "secret-pass").
-					Return("", domain.ErrNotAllowed)
+					Return("", domain.ErrForbidden)
 			},
 
 			expectations: func(t *testing.T, result domain.User, err error) {
-				assert.ErrorIs(t, err, domain.ErrNotAllowed)
+				assert.ErrorIs(t, err, domain.ErrForbidden)
 				assert.Equal(t, domain.User{}, result)
 			},
 		},
@@ -271,11 +271,11 @@ func TestAuthUsecase_Register(t *testing.T) {
 
 				userrepo.
 					EXPECT().Create(gomock.Any(), gomock.Any()).
-					Return(domain.ErrNotAllowed)
+					Return(domain.ErrForbidden)
 			},
 
 			expectations: func(t *testing.T, result domain.User, err error) {
-				assert.ErrorIs(t, err, domain.ErrNotAllowed)
+				assert.ErrorIs(t, err, domain.ErrForbidden)
 				assert.Equal(t, domain.User{}, result)
 			},
 		},
@@ -339,11 +339,11 @@ func TestAuthUsecase_Register(t *testing.T) {
 				userrepo.
 					EXPECT().
 					GetByEmail(gomock.Any(), "non-existsing@email.ru").
-					Return(domain.User{}, domain.ErrNotAllowed)
+					Return(domain.User{}, domain.ErrForbidden)
 			},
 
 			expectations: func(t *testing.T, result domain.User, err error) {
-				assert.ErrorIs(t, err, domain.ErrNotAllowed)
+				assert.ErrorIs(t, err, domain.ErrForbidden)
 				assert.Equal(t, domain.User{}, result)
 			},
 		},
@@ -482,11 +482,11 @@ func TestAuthUsecase_Login(t *testing.T) {
 				userrepo.
 					EXPECT().
 					GetByEmail(gomock.Any(), "user@email.ru").
-					Return(domain.User{}, domain.ErrNotAllowed)
+					Return(domain.User{}, domain.ErrForbidden)
 			},
 
 			expectations: func(t *testing.T, token string, err error) {
-				assert.ErrorIs(t, err, domain.ErrNotAllowed)
+				assert.ErrorIs(t, err, domain.ErrForbidden)
 				assert.Empty(t, token)
 			},
 		},
@@ -561,11 +561,11 @@ func TestAuthUsecase_Login(t *testing.T) {
 				jwtp.
 					EXPECT().
 					Generate("uuid-1", domain.RoleUser).
-					Return("", domain.ErrNotAllowed)
+					Return("", domain.ErrForbidden)
 			},
 
 			expectations: func(t *testing.T, token string, err error) {
-				assert.ErrorIs(t, err, domain.ErrNotAllowed)
+				assert.ErrorIs(t, err, domain.ErrForbidden)
 				assert.Empty(t, token)
 			},
 		},

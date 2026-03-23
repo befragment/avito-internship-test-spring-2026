@@ -17,7 +17,7 @@ func NewFetchRoomUsecase(rr roomRepository) *FetchRoomUsecase {
 
 func (uc *FetchRoomUsecase) Fetch(ctx context.Context, actor p.Principal) ([]domain.Room, error) {
 	if actor.Role != domain.RoleAdmin && actor.Role != domain.RoleUser {
-		return nil, domain.ErrNotAllowed
+		return nil, domain.ErrForbidden
 	}
 	rooms, err := uc.roomrepo.GetAll(ctx)
 	if err != nil {

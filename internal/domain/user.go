@@ -34,7 +34,7 @@ var (
 	ErrUserAlreadyExists  = errors.New("user already exists")
 	ErrInvalidEmail       = errors.New("invalid email")
 	ErrInvalidRole        = errors.New("invalid role")
-	ErrNotAllowed         = errors.New("not allowed")
+	ErrForbidden          = errors.New("not allowed")
 	ErrUserNotFound       = errors.New("user not found")
 )
 

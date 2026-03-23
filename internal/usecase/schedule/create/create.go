@@ -18,7 +18,7 @@ func NewScheduleCreateUsecase(sr scheduleRepository, ug uuidGen) *ScheduleCreate
 
 func (uc *ScheduleCreateUsecase) Create(ctx context.Context, in ScheduleCreateIn, actor p.Principal) (domain.Schedule, error) {
 	if actor.Role != domain.RoleAdmin {
-		return domain.Schedule{}, domain.ErrNotAllowed
+		return domain.Schedule{}, domain.ErrForbidden
 	}
 
 	sch, err := domain.NewSchedule(uc.uuidg.New(), in.RoomID, in.DaysOfWeek, in.StartTime, in.EndTime)
