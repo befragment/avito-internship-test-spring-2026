@@ -41,6 +41,3 @@ var (
 	ErrNotAllowedToFetchBookings = errors.New("only admin can view bookings")
 	ErrSlotAlreadyBooked         = errors.New("slot already has an active booking")
 )
-
-// TODO: добавить конструктор для Booking
-// монжо проверять, что (Booking.начало - Schedule.начало) % 30 == 0

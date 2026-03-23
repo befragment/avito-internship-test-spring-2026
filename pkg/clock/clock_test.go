@@ -45,4 +45,3 @@ func TestClockNow(t *testing.T) {
 		t.Fatalf("expected got time to be within [%d, %d], got %d", minNs, maxNs, gotNs)
 	}
 }
-

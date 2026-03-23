@@ -29,22 +29,22 @@ func TestJWTProviderGenerate(t *testing.T) {
 		wantRole   string
 	}{
 		{
-			tname:       "user",
-			secret:      "secret",
-			ttl:         5 * time.Minute,
-			userID:      "user-1",
-			role:        "user",
-			wantUserID:  "user-1",
-			wantRole:    "user",
+			tname:      "user",
+			secret:     "secret",
+			ttl:        5 * time.Minute,
+			userID:     "user-1",
+			role:       "user",
+			wantUserID: "user-1",
+			wantRole:   "user",
 		},
 		{
-			tname:       "admin",
-			secret:      "secret",
-			ttl:         10 * time.Minute,
-			userID:      "user-2",
-			role:        "admin",
-			wantUserID:  "user-2",
-			wantRole:    "admin",
+			tname:      "admin",
+			secret:     "secret",
+			ttl:        10 * time.Minute,
+			userID:     "user-2",
+			role:       "admin",
+			wantUserID: "user-2",
+			wantRole:   "admin",
 		},
 	}
 
@@ -267,4 +267,3 @@ func absDuration(d time.Duration) time.Duration {
 	}
 	return d
 }
-

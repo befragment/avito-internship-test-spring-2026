@@ -18,14 +18,14 @@ func TestNewBcryptHasher(t *testing.T) {
 		expectedCost int
 	}{
 		{
-			tname:         "zero -> bcrypt.DefaultCost",
-			inputCost:     0,
-			expectedCost:  xbcrypt.DefaultCost,
+			tname:        "zero -> bcrypt.DefaultCost",
+			inputCost:    0,
+			expectedCost: xbcrypt.DefaultCost,
 		},
 		{
-			tname:         "non-zero -> passed through",
-			inputCost:     4,
-			expectedCost:  4,
+			tname:        "non-zero -> passed through",
+			inputCost:    4,
+			expectedCost: 4,
 		},
 	}
 
@@ -53,12 +53,12 @@ func TestBcryptHasher_Hash(t *testing.T) {
 	ctx := context.Background()
 
 	tests := []struct {
-		tname          string
-		password       string
-		wantHashEmpty  bool
-		wantErr        bool
-		wantErrIs      error
-		wantCompareOK  bool
+		tname         string
+		password      string
+		wantHashEmpty bool
+		wantErr       bool
+		wantErrIs     error
+		wantCompareOK bool
 	}{
 		{
 			tname:         "empty password",
@@ -128,34 +128,34 @@ func TestBcryptHasher_Compare(t *testing.T) {
 	}
 
 	tests := []struct {
-		tname              string
-		hash               string
-		password           string
-		wantErrIs          error
-		wantNil            bool
-		wantErrContains   string
-		wantErrNotIs       error
+		tname           string
+		hash            string
+		password        string
+		wantErrIs       error
+		wantNil         bool
+		wantErrContains string
+		wantErrNotIs    error
 	}{
 		{
-			tname:        "empty hash",
-			hash:         "",
-			password:     "secret-pass",
-			wantErrIs:    ErrInvalidPassword,
-			wantNil:      false,
+			tname:     "empty hash",
+			hash:      "",
+			password:  "secret-pass",
+			wantErrIs: ErrInvalidPassword,
+			wantNil:   false,
 		},
 		{
-			tname:        "empty password",
-			hash:         hashOK,
-			password:     "",
-			wantErrIs:    ErrInvalidPassword,
-			wantNil:      false,
+			tname:     "empty password",
+			hash:      hashOK,
+			password:  "",
+			wantErrIs: ErrInvalidPassword,
+			wantNil:   false,
 		},
 		{
-			tname:        "mismatch",
-			hash:         hashOK,
-			password:     "wrong-pass",
-			wantErrIs:    ErrInvalidPassword,
-			wantNil:      false,
+			tname:     "mismatch",
+			hash:      hashOK,
+			password:  "wrong-pass",
+			wantErrIs: ErrInvalidPassword,
+			wantNil:   false,
 		},
 		{
 			tname:    "match",
@@ -164,12 +164,12 @@ func TestBcryptHasher_Compare(t *testing.T) {
 			wantNil:  true,
 		},
 		{
-			tname:            "invalid hash format",
-			hash:             "not-a-bcrypt-hash",
-			password:         "secret-pass",
-			wantNil:          false,
-			wantErrNotIs:     ErrInvalidPassword,
-			wantErrContains:  "compare password",
+			tname:           "invalid hash format",
+			hash:            "not-a-bcrypt-hash",
+			password:        "secret-pass",
+			wantNil:         false,
+			wantErrNotIs:    ErrInvalidPassword,
+			wantErrContains: "compare password",
 		},
 	}
 
@@ -203,4 +203,3 @@ func TestBcryptHasher_Compare(t *testing.T) {
 		})
 	}
 }
-
