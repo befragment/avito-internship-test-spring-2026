@@ -56,6 +56,7 @@ func toCreateBookingResponse(b domain.Booking) CreateBookingResponse {
 		Booking: toBookingResponse(b),
 	}
 }
+
 type PaginationResponse struct {
 	Page     int `json:"page"`
 	PageSize int `json:"pageSize"`

@@ -41,7 +41,7 @@ func (r *RoomRepository) GetAll(ctx context.Context) ([]domain.Room, error) {
 
 	var rooms []domain.Room
 	for rows.Next() {
-		var rdb entity.RoomDB 
+		var rdb entity.RoomDB
 		err = rows.Scan(&rdb.ID, &rdb.Name, &rdb.Description, &rdb.Capacity, &rdb.CreatedAt)
 		if err != nil {
 			return nil, err
@@ -51,13 +51,13 @@ func (r *RoomRepository) GetAll(ctx context.Context) ([]domain.Room, error) {
 	if err := rows.Err(); err != nil {
 		return nil, err
 	}
-	
+
 	return rooms, nil
 }
 
 func (r *RoomRepository) Create(ctx context.Context, room domain.Room) error {
 	q := r.sb.
-		Insert(roomTable). 
+		Insert(roomTable).
 		Columns("id", "name", "description", "capacity", "created_at").
 		Values(room.ID, room.Name, room.Description, room.Capacity, room.CreatedAt)
 

@@ -13,7 +13,7 @@ func handleRoomCreateError(w http.ResponseWriter, err error) {
 	case errors.Is(err, domain.ErrInvalidCredentials):
 		utils.RespondForbidden(w, "forbidden")
 		return
-	
+
 	case errors.Is(err, domain.ErrInvalidRoomCapacity):
 		utils.RespondBadRequest(w, err.Error())
 		return
@@ -21,4 +21,3 @@ func handleRoomCreateError(w http.ResponseWriter, err error) {
 		utils.RespondInternalServerError(w, err)
 	}
 }
-

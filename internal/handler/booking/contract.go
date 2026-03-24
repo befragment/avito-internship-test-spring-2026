@@ -16,7 +16,7 @@ type fetchadminUsecase interface {
 	FetchMany(ctx context.Context, actor p.Principal, in fetch.FetchBookingsAdminIn) (fetch.FetchBookingsAdminOut, error)
 }
 
-type fetchuserUsecase interface	{
+type fetchuserUsecase interface {
 	FetchMany(ctx context.Context, actor p.Principal) ([]domain.Booking, error)
 }
 

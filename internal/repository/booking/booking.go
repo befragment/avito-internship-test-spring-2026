@@ -40,10 +40,10 @@ func (r *BookingRepository) GetByID(ctx context.Context, bookingID string) (doma
 
 	var b entity.BookingDB
 	err = r.conn.QueryRow(ctx, query, args...).Scan(
-		&b.ID, 
-		&b.UserID, 
-		&b.SlotID, 
-		&b.Status, 
+		&b.ID,
+		&b.UserID,
+		&b.SlotID,
+		&b.Status,
 		&b.ConferenceLink,
 		&b.CreatedAt,
 	)

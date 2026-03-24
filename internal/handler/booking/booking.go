@@ -9,15 +9,14 @@ import (
 	"github.com/avito-internships/test-backend-1-befragment/internal/handler/utils"
 	fetchadmin "github.com/avito-internships/test-backend-1-befragment/internal/usecase/booking/fetch/admin"
 	"github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
-
 	"github.com/go-chi/chi/v5"
 )
 
 type BookingHandler struct {
-	cancelUC      cancelUsecase
-	fetchadminUC  fetchadminUsecase
-	fetchuserUC   fetchuserUsecase
-	createUC      createUsecase
+	cancelUC     cancelUsecase
+	fetchadminUC fetchadminUsecase
+	fetchuserUC  fetchuserUsecase
+	createUC     createUsecase
 }
 
 // Cancel godoc
@@ -98,7 +97,6 @@ func (h *BookingHandler) Create(w http.ResponseWriter, r *http.Request) {
 
 	utils.RespondWithJSON(w, http.StatusCreated, toCreateBookingResponse(booking))
 }
-
 
 // FetchAdmin godoc
 // @Summary Список всех броней с пагинацией (только admin)
