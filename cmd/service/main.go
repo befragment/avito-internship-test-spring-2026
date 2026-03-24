@@ -69,7 +69,7 @@ func main() {
 	clock := clockprovider.NewClock()
 	uuidGenerator := uuidgen.NewUUIDGenerator()
 	pathNormalizer := pathnorm.NewChiPathNormalizer()
-	tokenProvider := jwtprovider.NewJWTProvider(cfg.JWTSecret, cfg.JWTTTLSecs)
+	tokenProvider := jwtprovider.NewJWTProvider(cfg.JWTSecret, cfg.JWTTTL)
 	passwordHasher := bcrypt.NewBcryptHasher(0)
 	txManager := txmanagerrepo.NewManager(pool)
 
