@@ -23,7 +23,7 @@ type uuidGen interface {
 }
 
 type jwtprovider interface {
-	Generate(userID, role string) (string, error)
+	Generate(ctx context.Context, userID, role string) (string, error)
 }
 
 type clock interface {

@@ -75,7 +75,7 @@ func (uc *AuthUsecase) Register(ctx context.Context, email, password, role strin
 func (uc *AuthUsecase) Login(ctx context.Context, email, password string) (string, error) {
 	user, err := uc.userrepo.GetByEmail(ctx, email)
 	if err != nil {
-		if errors.Is(err, domain.ErrInvalidCredentials) {
+		if errors.Is(err, domain.ErrInvalidCredentials) || errors.Is(err, domain.ErrUserNotFound) {
 			return "", domain.ErrInvalidCredentials
 		}
 		return "", err
@@ -86,7 +86,7 @@ func (uc *AuthUsecase) Login(ctx context.Context, email, password string) (strin
 		return "", domain.ErrInvalidCredentials
 	}
 
-	token, err := uc.jwtp.Generate(user.ID, user.Role)
+	token, err := uc.jwtp.Generate(ctx, user.ID, user.Role)
 	if err != nil {
 		return "", err
 	}

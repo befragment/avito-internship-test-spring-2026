@@ -61,7 +61,7 @@ func (uc *ScheduleCreateUsecase) Create(
 
 	now := uc.clock.Now().UTC()
 
-	err = uc.txm.WithinTransaction(ctx, func(txCtx context.Context) error {
+	err = uc.txm.InTransaction(ctx, func(txCtx context.Context) error {
 		if err := uc.schedrepo.Create(txCtx, sch); err != nil {
 			return err
 		}

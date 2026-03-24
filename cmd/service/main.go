@@ -17,15 +17,36 @@ import (
 
 	_ "github.com/avito-internships/test-backend-1-befragment/docs"
 	config "github.com/avito-internships/test-backend-1-befragment/internal/config"
+	authh "github.com/avito-internships/test-backend-1-befragment/internal/handler/auth/auth"
 	dummyh "github.com/avito-internships/test-backend-1-befragment/internal/handler/auth/dummy"
-	// room "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
+	bookingh "github.com/avito-internships/test-backend-1-befragment/internal/handler/booking"
+	roomh "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
 	routing "github.com/avito-internships/test-backend-1-befragment/internal/handler/routing"
+	scheduleh "github.com/avito-internships/test-backend-1-befragment/internal/handler/schedule"
+	bookingrepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/booking"
+	roomrepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/room"
+	schedulerepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/schedule"
+	slotrepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/slot"
+	txmanagerrepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/txmanager"
+	userrepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/user"
+	authuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/auth/auth"
 	dummyuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/auth/dummy"
+	bookingcanceluc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/booking/cancel"
+	bookingcreateuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/booking/create"
+	bookingfetchadminuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/booking/fetch/admin"
+	bookingfetchuseruc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/booking/fetch/user"
+	roomcreateuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/create"
+	roomfetchuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/fetch"
+	schedulecreateuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/schedule/create"
+	slotgenservice "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/slotgenservice"
 	jwtprovider "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
-	// clockprovider "github.com/avito-internships/test-backend-1-befragment/pkg/clock"
+	clockprovider "github.com/avito-internships/test-backend-1-befragment/pkg/clock"
+	bcrypt "github.com/avito-internships/test-backend-1-befragment/pkg/crypto/bcrypt"
+	database "github.com/avito-internships/test-backend-1-befragment/pkg/database/postgres/pgx"
 	l "github.com/avito-internships/test-backend-1-befragment/pkg/logger/zap"
 	pathnorm "github.com/avito-internships/test-backend-1-befragment/pkg/routers/chi/normalizer"
 	shutdown "github.com/avito-internships/test-backend-1-befragment/pkg/shutdown"
+	uuidgen "github.com/avito-internships/test-backend-1-befragment/pkg/uuidgen"
 )
 
 func main() {
@@ -42,15 +63,72 @@ func main() {
 	}
 	logger.Info(cfg.Port)
 
-	// clock := clockprovider.NewClock()
+	pool := database.MustInitPool(cfg.PostgresDSN(), logger)
+	defer pool.Close()
 
+	clock := clockprovider.NewClock()
+	uuidGenerator := uuidgen.NewUUIDGenerator()
 	pathNormalizer := pathnorm.NewChiPathNormalizer()
 	tokenProvider := jwtprovider.NewJWTProvider(cfg.JWTSecret, cfg.JWTTTLSecs)
+	passwordHasher := bcrypt.NewBcryptHasher(0)
+	txManager := txmanagerrepo.NewManager(pool)
 
+	userRepository := userrepo.NewUserRepository(pool)
+	roomRepository := roomrepo.NewRoomRepository(pool)
+	scheduleRepository := schedulerepo.NewScheduleRepository(pool)
+	slotRepository := slotrepo.NewSlotRepository(pool)
+	bookingRepository := bookingrepo.NewBookingRepository(pool)
+
+	authUsecase := authuc.NewAuthUseCase(
+		userRepository,
+		passwordHasher,
+		uuidGenerator,
+		tokenProvider,
+		clock,
+	)
 	dummyAuthUsecase := dummyuc.NewDummyAuthUsecase(tokenProvider)
-	dummyAuthHandler := dummyh.NewDummyAuthHandler(dummyAuthUsecase)
+	fetchRoomUsecase := roomfetchuc.NewFetchRoomUsecase(roomRepository)
+	createRoomUsecase := roomcreateuc.NewCreateRoomUsecase(roomRepository, uuidGenerator, clock)
+	slotGenService := slotgenservice.NewSlotGenService(slotRepository, uuidGenerator)
+	scheduleCreateUsecase := schedulecreateuc.NewScheduleCreateUsecase(
+		scheduleRepository,
+		slotGenService,
+		uuidGenerator,
+		clock,
+		txManager,
+	)
+	bookingCancelUsecase := bookingcanceluc.NewBookingCancelUsecase(bookingRepository)
+	bookingFetchAdminUsecase := bookingfetchadminuc.NewFetchBookingAdminUsecase(bookingRepository)
+	bookingFetchUserUsecase := bookingfetchuseruc.NewFetchBookingsUserUsecase(bookingRepository, clock)
+	bookingCreateUsecase := bookingcreateuc.NewBookingCreateUsecase(
+		bookingRepository,
+		slotRepository,
+		uuidGenerator,
+		clock,
+		txManager,
+	)
 
-	router := routing.Router(logger, tokenProvider, pathNormalizer, dummyAuthHandler, nil, nil)
+	authHandler := authh.NewAuthHandler(authUsecase)
+	dummyAuthHandler := dummyh.NewDummyAuthHandler(dummyAuthUsecase)
+	roomHandler := roomh.NewRoomHandler(fetchRoomUsecase, createRoomUsecase)
+	scheduleHandler := scheduleh.NewScheduleHandler(scheduleCreateUsecase)
+	bookingHandler := bookingh.NewBookingHandler(
+		bookingCancelUsecase,
+		bookingFetchAdminUsecase,
+		bookingFetchUserUsecase,
+		bookingCreateUsecase,
+	)
+
+	router := routing.Router(
+		logger,
+		tokenProvider,
+		pathNormalizer,
+		authHandler,
+		dummyAuthHandler,
+		roomHandler,
+		scheduleHandler,
+		bookingHandler,
+	)
 	logger.Info("Starting service...")
 	go startServer(ctx, cfg.Port, router, logger)
 	<-ctx.Done()

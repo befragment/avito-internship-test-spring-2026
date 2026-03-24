@@ -11,6 +11,11 @@ type dummyAuthHandler interface {
 	Authenticate(w http.ResponseWriter, r *http.Request)
 }
 
+type authHandler interface {
+	Register(w http.ResponseWriter, r *http.Request)
+	Login(w http.ResponseWriter, r *http.Request)
+}
+
 type roomsHandler interface {
 	List(w http.ResponseWriter, r *http.Request)
 	Create(w http.ResponseWriter, r *http.Request)
@@ -18,6 +23,13 @@ type roomsHandler interface {
 
 type schedulesHandler interface {
 	Create(w http.ResponseWriter, r *http.Request)
+}
+
+type bookingsHandler interface {
+	Create(w http.ResponseWriter, r *http.Request)
+	FetchAdmin(w http.ResponseWriter, r *http.Request)
+	FetchUser(w http.ResponseWriter, r *http.Request)
+	Cancel(w http.ResponseWriter, r *http.Request)
 }
 
 type tokenProvider interface {

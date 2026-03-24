@@ -435,7 +435,7 @@ func TestAuthUsecase_Login(t *testing.T) {
 
 				jwtp.
 					EXPECT().
-					Generate("uuid-1", domain.RoleUser).
+					Generate(gomock.Any(), "uuid-1", domain.RoleUser).
 					Return("token-1", nil)
 			},
 
@@ -560,7 +560,7 @@ func TestAuthUsecase_Login(t *testing.T) {
 
 				jwtp.
 					EXPECT().
-					Generate("uuid-1", domain.RoleUser).
+					Generate(gomock.Any(), "uuid-1", domain.RoleUser).
 					Return("", domain.ErrForbidden)
 			},
 

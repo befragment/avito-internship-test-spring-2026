@@ -77,8 +77,8 @@ func (r *BookingRepository) GetFutureByUserID(
 			"b.user_id": userID,
 			"b.status":  domain.BookingStatusActive,
 		}).
-		Where(squirrel.Gt{"s.start_at": now}).
-		OrderBy("s.start_at ASC")
+		Where(squirrel.Gt{"s.start": now}).
+		OrderBy("s.start ASC")
 
 	query, args, err := q.ToSql()
 	if err != nil {
@@ -175,6 +175,71 @@ func (r *BookingRepository) GetAllPaginated(
 	return bookings, total, nil
 }
 
-// func (r *BookingRepository)CreateActive(ctx context.Context, booking domain.Booking) error {
+func (r *BookingRepository) CreateActive(ctx context.Context, booking domain.Booking) error {
+	q := r.sb.
+		Insert(bookingTable).
+		Columns("id", "slot_id", "user_id", "status", "conference_link", "created_at").
+		Values(
+			booking.ID,
+			booking.SlotID,
+			booking.UserID,
+			booking.Status,
+			booking.ConferenceLink,
+			booking.CreatedAt,
+		)
 
-// }
+	query, args, err := q.ToSql()
+	if err != nil {
+		return err
+	}
+
+	_, err = r.conn.Exec(ctx, query, args...)
+	return err
+}
+
+func (r *BookingRepository) GetActiveBySlotID(ctx context.Context, slotID string) (domain.Booking, error) {
+	q := r.sb.
+		Select("id", "user_id", "slot_id", "status", "conference_link", "created_at").
+		From(bookingTable).
+		Where(squirrel.Eq{"slot_id": slotID, "status": domain.BookingStatusActive}).
+		Limit(1)
+
+	query, args, err := q.ToSql()
+	if err != nil {
+		return domain.Booking{}, err
+	}
+
+	var b entity.BookingDB
+	err = r.conn.QueryRow(ctx, query, args...).Scan(
+		&b.ID,
+		&b.UserID,
+		&b.SlotID,
+		&b.Status,
+		&b.ConferenceLink,
+		&b.CreatedAt,
+	)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return domain.Booking{}, domain.ErrBookingNotFound
+		}
+		return domain.Booking{}, err
+	}
+
+	return b.ToModel(), nil
+}
+
+func (r *BookingRepository) Update(ctx context.Context, booking domain.Booking) error {
+	q := r.sb.
+		Update(bookingTable).
+		Set("status", booking.Status).
+		Set("conference_link", booking.ConferenceLink).
+		Where(squirrel.Eq{"id": booking.ID})
+
+	query, args, err := q.ToSql()
+	if err != nil {
+		return err
+	}
+
+	_, err = r.conn.Exec(ctx, query, args...)
+	return err
+}

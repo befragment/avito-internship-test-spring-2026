@@ -19,6 +19,7 @@ services:
     env_file: .env
     environment:
       PORT: ${PORT:-8080}
+      TZ: ${TZ:-Europe/Moscow}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
       POSTGRES_PORT: ${POSTGRES_PORT:-5432}
@@ -30,9 +31,52 @@ services:
       GOOSE_DBSTRING: >-
         postgres://${POSTGRES_USER:-avito-test-2026-user}:${POSTGRES_PASSWORD:-avito-test-2026-pass}@
         ${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-avito-test-2026-db}
-        ?sslmode=${POSTGRES_SSLMODE:-disable}      TZ: ${TZ:-Europe/Moscow}
+        ?sslmode=${POSTGRES_SSLMODE:-disable}
     depends_on:
       - postgres
+
+  migrate:
+    image: golang:1.25
+    working_dir: /app
+    volumes:
+      - ./:/app
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_USER: ${POSTGRES_USER:-avito-test-2026-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-avito-test-2026-pass}
+      POSTGRES_DB: ${POSTGRES_DB:-avito-test-2026-db}
+      POSTGRES_SSLMODE: ${POSTGRES_SSLMODE:-disable}
+      MIGRATE_CMD: up
+    depends_on:
+      - postgres
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      set -e;
+      go install github.com/pressly/goose/v3/cmd/goose@latest;
+      DB_URL="postgres://$${POSTGRES_USER}:$${POSTGRES_PASSWORD}@$${POSTGRES_HOST}:$${POSTGRES_PORT}/$${POSTGRES_DB}?sslmode=$${POSTGRES_SSLMODE}";
+      echo "Using DB: $${DB_URL}";
+      attempt=1;
+      max_attempts=30;
+      while [ "$$attempt" -le "$$max_attempts" ]; do
+        if /go/bin/goose -dir /app/migrations postgres "$$DB_URL" status >/dev/null 2>&1; then
+          break;
+        fi;
+        echo "DB is not ready yet ($$attempt/$$max_attempts), retrying in 2s...";
+        attempt=$$((attempt + 1));
+        sleep 2;
+      done;
+      if [ "$$attempt" -gt "$$max_attempts" ]; then
+        echo "Could not connect to DB.";
+        exit 1;
+      fi;
+      case "$$MIGRATE_CMD" in
+        up) /go/bin/goose -dir /app/migrations postgres "$$DB_URL" up ;;
+        down) /go/bin/goose -dir /app/migrations postgres "$$DB_URL" down ;;
+        status) /go/bin/goose -dir /app/migrations postgres "$$DB_URL" status ;;
+        *) echo "Unsupported MIGRATE_CMD=$$MIGRATE_CMD"; exit 1 ;;
+      esac
 
 volumes:
   pgdata:

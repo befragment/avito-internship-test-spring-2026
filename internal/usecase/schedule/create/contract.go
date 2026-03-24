@@ -25,5 +25,5 @@ type clock interface {
 }
 
 type txManager interface {
-	WithinTransaction(ctx context.Context, fn func(ctx context.Context) error) error
+	InTransaction(ctx context.Context, fn func(ctx context.Context) error) error
 }

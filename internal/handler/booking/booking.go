@@ -19,6 +19,20 @@ type BookingHandler struct {
 	createUC     createUsecase
 }
 
+func NewBookingHandler(
+	cancelUC cancelUsecase,
+	fetchadminUC fetchadminUsecase,
+	fetchuserUC fetchuserUsecase,
+	createUC createUsecase,
+) *BookingHandler {
+	return &BookingHandler{
+		cancelUC:     cancelUC,
+		fetchadminUC: fetchadminUC,
+		fetchuserUC:  fetchuserUC,
+		createUC:     createUC,
+	}
+}
+
 // Cancel godoc
 // @Summary Отменить бронь (только своя бронь, только user)
 // @Tags Bookings

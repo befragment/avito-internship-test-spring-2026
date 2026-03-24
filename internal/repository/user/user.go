@@ -45,7 +45,7 @@ func (r *UserRepository) GetByEmail(ctx context.Context, email string) (domain.U
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
-			return domain.User{}, domain.ErrInvalidCredentials
+			return domain.User{}, domain.ErrUserNotFound
 		}
 		return domain.User{}, err
 	}

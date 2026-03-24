@@ -2,10 +2,12 @@ package room
 
 import (
 	"context"
+	"errors"
 
 	"github.com/Masterminds/squirrel"
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
 	entity "github.com/avito-internships/test-backend-1-befragment/internal/repository/entities"
+	"github.com/jackc/pgx/v5"
 )
 
 type RoomRepository struct {
@@ -72,3 +74,28 @@ func (r *RoomRepository) Create(ctx context.Context, room domain.Room) error {
 
 	return nil
 }
+
+func (r *RoomRepository) ExistsByID(ctx context.Context, roomID string) (bool, error) {
+	q := r.sb.
+		Select("1").
+		From(roomTable).
+		Where(squirrel.Eq{"id": roomID}).
+		Limit(1)
+
+	query, args, err := q.ToSql()
+	if err != nil {
+		return false, err
+	}
+
+	var one int
+	err = r.conn.QueryRow(ctx, query, args...).Scan(&one)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return false, nil
+		}
+		return false, err
+	}
+
+	return true, nil
+}
+

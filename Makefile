@@ -5,7 +5,7 @@ DOCKER_COMPOSE := docker compose
 .PHONY: help
 help:
 	@echo "Available targets:"
-	@echo "  up              - run docker compose up -d --build" # TODO: добавить сюда прогон миграций
+	@echo "  up              - run docker compose up -d --build and apply migrations"
 	@echo "  seed            - apply seed data to DB"
 
 	@echo "  build           - build HTTP service binary (alias: build-service)"
@@ -16,9 +16,9 @@ help:
 	@echo "  fmt             - run golangci-lint fmt ./..."
 	@echo "  lint            - run golangci-lint run"
 	@echo "  migrate-create  - create new migration (usage: make migrate-create NAME=migration_name)"
-	@echo "  migrate-up      - apply DB migrations (scripts/migrate.sh up)"
-	@echo "  migrate-down    - rollback last DB migration (scripts/migrate.sh down)"
-	@echo "  migrate-status  - show DB migrations status"
+	@echo "  migrate-up      - apply DB migrations in docker container"
+	@echo "  migrate-down    - rollback last DB migration in docker container"
+	@echo "  migrate-status  - show DB migrations status in docker container"
 	@echo "  dc-up           - run docker compose up -d"
 	@echo "  dc-down         - run docker compose down"
 	@echo "  dc-psql         - run psql in postgres container"
@@ -53,15 +53,15 @@ migrate-create:
 
 .PHONY: migrate-up
 migrate-up:
-	sh ./scripts/migrate.sh up
+	$(DOCKER_COMPOSE) run --rm -e MIGRATE_CMD=up migrate
 
 .PHONY: migrate-down
 migrate-down:
-	sh ./scripts/migrate.sh down
+	$(DOCKER_COMPOSE) run --rm -e MIGRATE_CMD=down migrate
 
 .PHONY: migrate-status
 migrate-status:
-	sh ./scripts/migrate.sh status
+	$(DOCKER_COMPOSE) run --rm -e MIGRATE_CMD=status migrate
 
 .PHONY: seed
 seed:
@@ -74,6 +74,7 @@ dc-up:
 .PHONY: up
 up:
 	$(DOCKER_COMPOSE) up -d --build
+	$(MAKE) migrate-up
 
 .PHONY: dc-down
 dc-down:

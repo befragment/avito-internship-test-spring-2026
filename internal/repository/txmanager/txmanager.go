@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type txKey struct{}
@@ -14,10 +15,10 @@ type Manager interface {
 }
 
 type manager struct {
-	pool txConnection
+	pool *pgxpool.Pool
 }
 
-func NewManager(pool txConnection) Manager {
+func NewManager(pool *pgxpool.Pool) *manager {
 	return &manager{pool: pool}
 }
 
