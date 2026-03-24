@@ -9,19 +9,44 @@ import (
 
 type ScheduleCreateUsecase struct {
 	schedrepo scheduleRepository
+	slotsvc   slotService
 	uuidg     uuidGen
+	clock     clock
+	txm       txManager
 }
 
-func NewScheduleCreateUsecase(sr scheduleRepository, ug uuidGen) *ScheduleCreateUsecase {
-	return &ScheduleCreateUsecase{schedrepo: sr, uuidg: ug}
+func NewScheduleCreateUsecase(
+	sr scheduleRepository,
+	ss slotService,
+	ug uuidGen,
+	cl clock,
+	txm txManager,
+) *ScheduleCreateUsecase {
+	return &ScheduleCreateUsecase{
+		schedrepo: sr,
+		slotsvc:   ss,
+		uuidg:     ug,
+		clock:     cl,
+		txm:       txm,
+	}
 }
 
-func (uc *ScheduleCreateUsecase) Create(ctx context.Context, in ScheduleCreateIn, actor p.Principal) (domain.Schedule, error) {
+func (uc *ScheduleCreateUsecase) Create(
+	ctx context.Context,
+	in ScheduleCreateIn,
+	actor p.Principal,
+) (domain.Schedule, error) {
 	if actor.Role != domain.RoleAdmin {
 		return domain.Schedule{}, domain.ErrForbidden
 	}
 
-	sch, err := domain.NewSchedule(uc.uuidg.New(), in.RoomID, in.DaysOfWeek, in.StartTime, in.EndTime)
+	sch, err := domain.NewSchedule(
+		uc.uuidg.New(),
+		in.RoomID,
+		in.DaysOfWeek,
+		in.StartTime,
+		in.EndTime,
+	)
 	if err != nil {
 		return domain.Schedule{}, err
 	}
@@ -34,10 +59,22 @@ func (uc *ScheduleCreateUsecase) Create(ctx context.Context, in ScheduleCreateIn
 		return domain.Schedule{}, domain.ErrScheduleAlreadyExists
 	}
 
-	if err := uc.schedrepo.Create(ctx, sch); err != nil {
+	now := uc.clock.Now().UTC()
+
+	err = uc.txm.WithinTransaction(ctx, func(txCtx context.Context) error {
+		if err := uc.schedrepo.Create(txCtx, sch); err != nil {
+			return err
+		}
+
+		if err := uc.slotsvc.EnsureSlotsForNextDays(txCtx, sch, now, 7); err != nil {
+			return err
+		}
+
+		return nil
+	})
+	if err != nil {
 		return domain.Schedule{}, err
 	}
 
-	// TODO: create slots here
 	return sch, nil
 }

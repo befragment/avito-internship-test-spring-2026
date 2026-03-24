@@ -16,6 +16,10 @@ type roomsHandler interface {
 	Create(w http.ResponseWriter, r *http.Request)
 }
 
+type schedulesHandler interface {
+	Create(w http.ResponseWriter, r *http.Request)
+}
+
 type tokenProvider interface {
 	Parse(ctx context.Context, token string) (*principal.Principal, error)
 }

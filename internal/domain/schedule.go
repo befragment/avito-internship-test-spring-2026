@@ -2,18 +2,22 @@ package domain
 
 import (
 	"errors"
-	"time"
 )
 
 type Schedule struct {
 	ID         string
 	RoomID     string
 	DaysOfWeek []int
-	StartTime  time.Time
-	EndTime    time.Time
+	StartTime  TimeOfDay
+	EndTime    TimeOfDay
 }
 
-func NewSchedule(ID, roomID string, daysOfWeek []int, start, end time.Time) (Schedule, error) {
+type TimeOfDay struct {
+	Hour   int
+	Minute int
+}
+
+func NewSchedule(ID, roomID string, daysOfWeek []int, start, end TimeOfDay) (Schedule, error) {
 	if roomID == "" {
 		return Schedule{}, ErrInvalidRoomID
 	}
@@ -36,20 +40,39 @@ func validateDaysOfWeek(days []int) bool {
 	if len(days) == 0 {
 		return false
 	}
+
+	seen := make(map[int]struct{}, len(days))
 	for _, dayNum := range days {
 		if dayNum < 1 || dayNum > 7 {
 			return false
 		}
+		if _, ok := seen[dayNum]; ok {
+			return false
+		}
+		seen[dayNum] = struct{}{}
 	}
+
 	return true
 }
 
-func validateScheduleTimeRange(start, end time.Time) error {
-	if !start.Before(end) {
+func validateScheduleTimeRange(start, end TimeOfDay) error {
+	if start.Hour < 0 || start.Hour > 23 || end.Hour < 0 || end.Hour > 23 {
 		return ErrInvalidScheduleWindow
 	}
-	if end.Sub(start)%(30*time.Minute) != 0 {
+	if start.Minute < 0 || start.Minute > 59 || end.Minute < 0 || end.Minute > 59 {
 		return ErrInvalidScheduleWindow
 	}
+
+	startMinutes := start.Hour*60 + start.Minute
+	endMinutes := end.Hour*60 + end.Minute
+
+	if startMinutes >= endMinutes {
+		return ErrInvalidScheduleWindow
+	}
+
+	if (endMinutes-startMinutes)%30 != 0 {
+		return ErrInvalidScheduleWindow
+	}
+
 	return nil
 }

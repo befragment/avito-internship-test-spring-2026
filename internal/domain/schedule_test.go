@@ -4,7 +4,6 @@ import (
 	"errors"
 	"reflect"
 	"testing"
-	"time"
 
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
 )
@@ -12,16 +11,16 @@ import (
 func TestNewSchedule(t *testing.T) {
 	t.Parallel()
 
-	start := time.Date(2026, 1, 2, 3, 0, 0, 0, time.UTC)
-	end := start.Add(60 * time.Minute) // multiple of 30 minutes
+	start := domain.TimeOfDay{Hour: 9, Minute: 0}
+	end := domain.TimeOfDay{Hour: 10, Minute: 0} // multiple of 30 minutes
 
 	tests := []struct {
 		tname        string
 		id           string
 		roomID       string
 		daysOfWeek   []int
-		start        time.Time
-		end          time.Time
+		start        domain.TimeOfDay
+		end          domain.TimeOfDay
 		wantSchedule domain.Schedule
 		wantErr      error
 	}{
@@ -86,7 +85,37 @@ func TestNewSchedule(t *testing.T) {
 			roomID:       "room-6",
 			daysOfWeek:   []int{1, 2},
 			start:        start,
-			end:          start.Add(45 * time.Minute),
+			end:          domain.TimeOfDay{Hour: 9, Minute: 45},
+			wantErr:      domain.ErrInvalidScheduleWindow,
+			wantSchedule: domain.Schedule{},
+		},
+		{
+			tname:        "fail: invalid days range - duplicate day",
+			id:           "schedule-7",
+			roomID:       "room-7",
+			daysOfWeek:   []int{1, 1, 3},
+			start:        start,
+			end:          end,
+			wantErr:      domain.ErrInvalidScheduleDaysRange,
+			wantSchedule: domain.Schedule{},
+		},
+		{
+			tname:        "fail: invalid schedule window - invalid hour",
+			id:           "schedule-8",
+			roomID:       "room-8",
+			daysOfWeek:   []int{1, 2},
+			start:        domain.TimeOfDay{Hour: 24, Minute: 0},
+			end:          end,
+			wantErr:      domain.ErrInvalidScheduleWindow,
+			wantSchedule: domain.Schedule{},
+		},
+		{
+			tname:        "fail: invalid schedule window - invalid minute",
+			id:           "schedule-9",
+			roomID:       "room-9",
+			daysOfWeek:   []int{1, 2},
+			start:        start,
+			end:          domain.TimeOfDay{Hour: 10, Minute: 60},
 			wantErr:      domain.ErrInvalidScheduleWindow,
 			wantSchedule: domain.Schedule{},
 		},

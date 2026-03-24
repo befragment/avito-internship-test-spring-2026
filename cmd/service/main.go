@@ -50,7 +50,7 @@ func main() {
 	dummyAuthUsecase := dummyuc.NewDummyAuthUsecase(tokenProvider)
 	dummyAuthHandler := dummyh.NewDummyAuthHandler(dummyAuthUsecase)
 
-	router := routing.Router(logger, tokenProvider, pathNormalizer, dummyAuthHandler, nil)
+	router := routing.Router(logger, tokenProvider, pathNormalizer, dummyAuthHandler, nil, nil)
 	logger.Info("Starting service...")
 	go startServer(ctx, cfg.Port, router, logger)
 	<-ctx.Done()

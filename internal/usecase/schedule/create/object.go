@@ -1,10 +1,12 @@
 package create
 
-import "time"
+import (
+	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
+)
 
 type ScheduleCreateIn struct {
 	RoomID     string
 	DaysOfWeek []int
-	StartTime  time.Time
-	EndTime    time.Time
+	StartTime  domain.TimeOfDay
+	EndTime    domain.TimeOfDay
 }
