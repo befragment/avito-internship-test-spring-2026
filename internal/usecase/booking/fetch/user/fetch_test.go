@@ -54,7 +54,7 @@ func TestFetchBookingsUserUsecase(t *testing.T) {
 				clock.EXPECT().Now().Times(0)
 				repo.
 					EXPECT().
-					GetUpcomingByUserID(gomock.Any(), gomock.Any(), gomock.Any()).
+					GetFutureByUserID(gomock.Any(), gomock.Any(), gomock.Any()).
 					Times(0)
 			},
 			expectations: func(t *testing.T, result []domain.Booking, err error) {
@@ -72,7 +72,7 @@ func TestFetchBookingsUserUsecase(t *testing.T) {
 				clock.EXPECT().Now().Return(now)
 				repo.
 					EXPECT().
-					GetUpcomingByUserID(gomock.Any(), "u-1", now).
+					GetFutureByUserID(gomock.Any(), "u-1", now).
 					Return(bookings, nil)
 			},
 			expectations: func(t *testing.T, result []domain.Booking, err error) {
@@ -90,7 +90,7 @@ func TestFetchBookingsUserUsecase(t *testing.T) {
 				clock.EXPECT().Now().Return(now)
 				repo.
 					EXPECT().
-					GetUpcomingByUserID(gomock.Any(), "u-1", now).
+					GetFutureByUserID(gomock.Any(), "u-1", now).
 					Return(nil, domain.ErrBookingNotFound)
 			},
 			expectations: func(t *testing.T, result []domain.Booking, err error) {
@@ -108,7 +108,7 @@ func TestFetchBookingsUserUsecase(t *testing.T) {
 				clock.EXPECT().Now().Return(now)
 				repo.
 					EXPECT().
-					GetUpcomingByUserID(gomock.Any(), "u-1", now).
+					GetFutureByUserID(gomock.Any(), "u-1", now).
 					Return([]domain.Booking{}, nil)
 			},
 			expectations: func(t *testing.T, result []domain.Booking, err error) {

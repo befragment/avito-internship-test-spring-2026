@@ -50,21 +50,6 @@ func (mr *MockbookingRepositoryMockRecorder) GetByID(ctx, bookingID interface{})
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetByID", reflect.TypeOf((*MockbookingRepository)(nil).GetByID), ctx, bookingID)
 }
 
-// GetMany mocks base method.
-func (m *MockbookingRepository) GetMany(ctx context.Context) ([]domain.Booking, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetMany", ctx)
-	ret0, _ := ret[0].([]domain.Booking)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// GetMany indicates an expected call of GetMany.
-func (mr *MockbookingRepositoryMockRecorder) GetMany(ctx interface{}) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMany", reflect.TypeOf((*MockbookingRepository)(nil).GetMany), ctx)
-}
-
 // Update mocks base method.
 func (m *MockbookingRepository) Update(ctx context.Context, booking domain.Booking) error {
 	m.ctrl.T.Helper()

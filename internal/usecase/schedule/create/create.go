@@ -37,5 +37,7 @@ func (uc *ScheduleCreateUsecase) Create(ctx context.Context, in ScheduleCreateIn
 	if err := uc.schedrepo.Create(ctx, sch); err != nil {
 		return domain.Schedule{}, err
 	}
+
+	// TODO: create slots here
 	return sch, nil
 }

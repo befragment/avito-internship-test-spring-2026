@@ -26,8 +26,8 @@ CREATE TABLE IF NOT EXISTS schedule_rules (
     id           UUID PRIMARY KEY,
     schedule_id  UUID NOT NULL REFERENCES schedules(id) ON DELETE CASCADE,
     day_of_week  SMALLINT NOT NULL,
-    start_time   TIME NOT NULL,
-    end_time     TIME NOT NULL,
+    start_time   TIMESTAMPTZ NOT NULL,
+    end_time     TIMESTAMPTZ NOT NULL,
 );
 
 CREATE TABLE IF NOT EXISTS slots (
@@ -46,17 +46,16 @@ CREATE TABLE IF NOT EXISTS bookings (
     status          TEXT NOT NULL,
     conference_link TEXT,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    cancelled_at    TIMESTAMPTZ
 );
 
 -- +goose StatementEnd
 
 -- +goose Down
 -- +goose StatementBegin
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS rooms;
-DROP TABLE IF EXISTS schedules;
-DROP TABLE IF EXISTS schedule_rules;
-DROP TABLE IF EXISTS slots;
 DROP TABLE IF EXISTS bookings;
+DROP TABLE IF EXISTS slots;
+DROP TABLE IF EXISTS schedule_rules;
+DROP TABLE IF EXISTS schedules;
+DROP TABLE IF EXISTS rooms;
+DROP TABLE IF EXISTS users;
 -- +goose StatementEnd

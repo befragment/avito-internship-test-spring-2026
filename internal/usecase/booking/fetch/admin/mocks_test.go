@@ -35,18 +35,18 @@ func (m *MockbookingRepository) EXPECT() *MockbookingRepositoryMockRecorder {
 	return m.recorder
 }
 
-// GetAll mocks base method.
-func (m *MockbookingRepository) GetAll(ctx context.Context, limit, offset int) ([]domain.Booking, int, error) {
+// GetAllPaginated mocks base method.
+func (m *MockbookingRepository) GetAllPaginated(ctx context.Context, limit, offset int) ([]domain.Booking, int, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetAll", ctx, limit, offset)
+	ret := m.ctrl.Call(m, "GetAllPaginated", ctx, limit, offset)
 	ret0, _ := ret[0].([]domain.Booking)
 	ret1, _ := ret[1].(int)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
 
-// GetAll indicates an expected call of GetAll.
-func (mr *MockbookingRepositoryMockRecorder) GetAll(ctx, limit, offset interface{}) *gomock.Call {
+// GetAllPaginated indicates an expected call of GetAllPaginated.
+func (mr *MockbookingRepositoryMockRecorder) GetAllPaginated(ctx, limit, offset interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAll", reflect.TypeOf((*MockbookingRepository)(nil).GetAll), ctx, limit, offset)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllPaginated", reflect.TypeOf((*MockbookingRepository)(nil).GetAllPaginated), ctx, limit, offset)
 }

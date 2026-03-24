@@ -36,19 +36,19 @@ func (m *MockbookingRepository) EXPECT() *MockbookingRepositoryMockRecorder {
 	return m.recorder
 }
 
-// GetUpcomingByUserID mocks base method.
-func (m *MockbookingRepository) GetUpcomingByUserID(ctx context.Context, userID string, from time.Time) ([]domain.Booking, error) {
+// GetFutureByUserID mocks base method.
+func (m *MockbookingRepository) GetFutureByUserID(ctx context.Context, userID string, from time.Time) ([]domain.Booking, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetUpcomingByUserID", ctx, userID, from)
+	ret := m.ctrl.Call(m, "GetFutureByUserID", ctx, userID, from)
 	ret0, _ := ret[0].([]domain.Booking)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
-// GetUpcomingByUserID indicates an expected call of GetUpcomingByUserID.
-func (mr *MockbookingRepositoryMockRecorder) GetUpcomingByUserID(ctx, userID, from interface{}) *gomock.Call {
+// GetFutureByUserID indicates an expected call of GetFutureByUserID.
+func (mr *MockbookingRepositoryMockRecorder) GetFutureByUserID(ctx, userID, from interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUpcomingByUserID", reflect.TypeOf((*MockbookingRepository)(nil).GetUpcomingByUserID), ctx, userID, from)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetFutureByUserID", reflect.TypeOf((*MockbookingRepository)(nil).GetFutureByUserID), ctx, userID, from)
 }
 
 // Mockclock is a mock of clock interface.

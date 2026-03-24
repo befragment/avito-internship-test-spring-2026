@@ -23,7 +23,7 @@ func (uc *FetchBookingsUserUsecase) FetchMany(ctx context.Context, actor p.Princ
 
 	now := uc.clock.Now()
 
-	bookings, err := uc.bookingrepo.GetUpcomingByUserID(ctx, actor.UserID, now)
+	bookings, err := uc.bookingrepo.GetFutureByUserID(ctx, actor.UserID, now)
 	if err != nil {
 		return nil, err
 	}

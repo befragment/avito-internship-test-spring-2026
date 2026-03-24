@@ -66,7 +66,7 @@ func TestFetchBookingAdminUsecase_FetchMany(t *testing.T) {
 			prepare: func(repo *MockbookingRepository) {
 				repo.
 					EXPECT().
-					GetAll(gomock.Any(), gomock.Any(), gomock.Any()).
+					GetAllPaginated(gomock.Any(), gomock.Any(), gomock.Any()).
 					Times(0)
 			},
 			expectations: func(t *testing.T, out fetchuc.FetchBookingsAdminOut, err error) {
@@ -87,12 +87,14 @@ func TestFetchBookingAdminUsecase_FetchMany(t *testing.T) {
 			prepare: func(repo *MockbookingRepository) {
 				repo.
 					EXPECT().
-					GetAll(gomock.Any(), 10, 0).
+					GetAllPaginated(gomock.Any(), 10, 0).
 					Return(paginate(10, 0), total, nil)
 			},
 			expectations: func(t *testing.T, out fetchuc.FetchBookingsAdminOut, err error) {
 				assert.NoError(t, err)
 				assert.Equal(t, total, out.Total)
+				assert.Equal(t, 1, out.Page)
+				assert.Equal(t, 10, out.PageSize)
 				assert.Equal(t, paginate(10, 0), out.Bookings)
 			},
 		},
@@ -109,12 +111,14 @@ func TestFetchBookingAdminUsecase_FetchMany(t *testing.T) {
 			prepare: func(repo *MockbookingRepository) {
 				repo.
 					EXPECT().
-					GetAll(gomock.Any(), 10, 10).
+					GetAllPaginated(gomock.Any(), 10, 10).
 					Return(paginate(10, 10), total, nil)
 			},
 			expectations: func(t *testing.T, out fetchuc.FetchBookingsAdminOut, err error) {
 				assert.NoError(t, err)
 				assert.Equal(t, total, out.Total)
+				assert.Equal(t, 2, out.Page)
+				assert.Equal(t, 10, out.PageSize)
 				assert.Equal(t, paginate(10, 10), out.Bookings)
 			},
 		},
@@ -131,12 +135,14 @@ func TestFetchBookingAdminUsecase_FetchMany(t *testing.T) {
 			prepare: func(repo *MockbookingRepository) {
 				repo.
 					EXPECT().
-					GetAll(gomock.Any(), 5, 10).
+					GetAllPaginated(gomock.Any(), 5, 10).
 					Return(paginate(5, 10), total, nil)
 			},
 			expectations: func(t *testing.T, out fetchuc.FetchBookingsAdminOut, err error) {
 				assert.NoError(t, err)
 				assert.Equal(t, total, out.Total)
+				assert.Equal(t, 3, out.Page)
+				assert.Equal(t, 5, out.PageSize)
 				assert.Equal(t, paginate(5, 10), out.Bookings)
 			},
 		},
@@ -153,12 +159,14 @@ func TestFetchBookingAdminUsecase_FetchMany(t *testing.T) {
 			prepare: func(repo *MockbookingRepository) {
 				repo.
 					EXPECT().
-					GetAll(gomock.Any(), 20, 0).
+					GetAllPaginated(gomock.Any(), 20, 0).
 					Return(paginate(20, 0), total, nil)
 			},
 			expectations: func(t *testing.T, out fetchuc.FetchBookingsAdminOut, err error) {
 				assert.NoError(t, err)
 				assert.Equal(t, total, out.Total)
+				assert.Equal(t, 1, out.Page)
+				assert.Equal(t, 20, out.PageSize)
 				assert.Equal(t, paginate(20, 0), out.Bookings)
 			},
 		},
@@ -175,7 +183,7 @@ func TestFetchBookingAdminUsecase_FetchMany(t *testing.T) {
 			prepare: func(repo *MockbookingRepository) {
 				repo.
 					EXPECT().
-					GetAll(gomock.Any(), gomock.Any(), gomock.Any()).
+					GetAllPaginated(gomock.Any(), gomock.Any(), gomock.Any()).
 					Times(0)
 			},
 			expectations: func(t *testing.T, out fetchuc.FetchBookingsAdminOut, err error) {
@@ -196,7 +204,7 @@ func TestFetchBookingAdminUsecase_FetchMany(t *testing.T) {
 			prepare: func(repo *MockbookingRepository) {
 				repo.
 					EXPECT().
-					GetAll(gomock.Any(), 10, 0).
+					GetAllPaginated(gomock.Any(), 10, 0).
 					Return(nil, 0, assert.AnError)
 			},
 			expectations: func(t *testing.T, out fetchuc.FetchBookingsAdminOut, err error) {

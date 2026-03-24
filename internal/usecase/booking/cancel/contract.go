@@ -9,6 +9,5 @@ import (
 
 type bookingRepository interface {
 	GetByID(ctx context.Context, bookingID string) (domain.Booking, error)
-	GetMany(ctx context.Context) ([]domain.Booking, error)
 	Update(ctx context.Context, booking domain.Booking) error
 }

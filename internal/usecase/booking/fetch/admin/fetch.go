@@ -36,13 +36,15 @@ func (uc *FetchBookingAdminUsecase) FetchMany(ctx context.Context, actor p.Princ
 	limit := pageSize
 	offset := (page - 1) * pageSize
 
-	bookings, total, err := uc.bookingrepo.GetAll(ctx, limit, offset)
+	bookings, total, err := uc.bookingrepo.GetAllPaginated(ctx, limit, offset)
 	if err != nil {
 		return FetchBookingsAdminOut{}, err
 	}
 
 	return FetchBookingsAdminOut{
 		Total:    total,
+		Page:     page,
+		PageSize: pageSize,
 		Bookings: bookings,
 	}, nil
 }

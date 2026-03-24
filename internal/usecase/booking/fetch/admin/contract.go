@@ -8,5 +8,5 @@ import (
 )
 
 type bookingRepository interface {
-	GetAll(ctx context.Context, limit, offset int) ([]domain.Booking, int, error)
+	GetAllPaginated(ctx context.Context, limit, offset int) ([]domain.Booking, int, error)
 }

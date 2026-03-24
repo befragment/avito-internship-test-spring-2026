@@ -9,7 +9,7 @@ import (
 )
 
 type bookingRepository interface {
-	GetUpcomingByUserID(ctx context.Context, userID string, from time.Time) ([]domain.Booking, error)
+	GetFutureByUserID(ctx context.Context, userID string, from time.Time) ([]domain.Booking, error)
 }
 
 type clock interface {

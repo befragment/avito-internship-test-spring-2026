@@ -90,15 +90,7 @@ func (h *RoomHandler) Create(w http.ResponseWriter, r *http.Request) {
 
 	room, err := h.createUC.Create(ctx, in, *p)
 	if err != nil {
-		if errors.Is(err, domain.ErrInvalidCredentials) {
-			utils.RespondForbidden(w, "forbidden")
-			return
-		}
-		if errors.Is(err, domain.ErrInvalidRoomCapacity) {
-			utils.RespondBadRequest(w, err.Error())
-			return
-		}
-		utils.RespondInternalServerError(w, err)
+		handleRoomCreateError(w, err)
 		return
 	}
 
