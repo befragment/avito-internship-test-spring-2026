@@ -1,15 +1,25 @@
 FROM golang:1.25 AS builder
 
 WORKDIR /app
+
 COPY go.mod go.sum ./
 RUN go mod download
+
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o service ./cmd/service
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /out/service ./cmd/service
+RUN GOBIN=/out go install github.com/pressly/goose/v3/cmd/goose@latest
 
-FROM gcr.io/distroless/base-debian12
-WORKDIR /
+FROM debian:bookworm-slim
 
-COPY --from=builder /app/service /service
+WORKDIR /app
 
-USER nonroot:nonroot
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /out/service /service
+COPY --from=builder /out/goose /usr/local/bin/goose
+COPY --from=builder /app/migrations /app/migrations
+
+USER nobody
+
+CMD ["sh", "-c", "goose -dir /app/migrations postgres \"postgres://${POSTGRES_USER:-avito-test-2026-user}:${POSTGRES_PASSWORD:-avito-test-2026-pass}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-avito-test-2026-db}?sslmode=${POSTGRES_SSLMODE:-disable}\" up && /service"]

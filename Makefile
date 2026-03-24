@@ -51,6 +51,11 @@ migrate-create:
 	fi
 	goose -dir ./migrations create $(NAME) sql
 
+.PHONY: up
+up:
+	$(DOCKER_COMPOSE) up -d --build
+	$(MAKE) migrate-up
+
 .PHONY: migrate-up
 migrate-up:
 	$(DOCKER_COMPOSE) run --rm -e MIGRATE_CMD=up migrate
@@ -70,11 +75,6 @@ seed:
 .PHONY: dc-up
 dc-up:
 	$(DOCKER_COMPOSE) up -d
-
-.PHONY: up
-up:
-	$(DOCKER_COMPOSE) up -d --build
-	$(MAKE) migrate-up
 
 .PHONY: dc-down
 dc-down:
