@@ -9,15 +9,14 @@ import (
 	e "github.com/avito-internships/test-backend-1-befragment/internal/repository/entities"
 	"github.com/jackc/pgconn"
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type UserRepository struct {
-	conn *pgxpool.Pool
+	conn connection
 	sb   squirrel.StatementBuilderType
 }
 
-func NewUserRepository(conn *pgxpool.Pool) *UserRepository {
+func NewUserRepository(conn connection) *UserRepository {
 	return &UserRepository{
 		conn: conn,
 		sb:   squirrel.StatementBuilder.PlaceholderFormat(squirrel.Dollar),

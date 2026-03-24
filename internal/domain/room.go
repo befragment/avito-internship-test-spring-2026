@@ -26,4 +26,5 @@ func NewRoom(ID, name, description string, capacity int, createdAt time.Time) (R
 
 var (
 	ErrInvalidRoomCapacity = errors.New("invalid room capacity")
+	ErrRoomNotFound        = errors.New("room not found")
 )

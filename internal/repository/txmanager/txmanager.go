@@ -4,21 +4,20 @@ import (
 	"context"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type txKey struct{}
 
 type Manager interface {
 	InTransaction(ctx context.Context, fn func(ctx context.Context) error) error
-	GetConn(ctx context.Context) Connection
+	GetConn(ctx context.Context) connection
 }
 
 type manager struct {
-	pool *pgxpool.Pool
+	pool txConnection
 }
 
-func NewManager(pool *pgxpool.Pool) Manager {
+func NewManager(pool txConnection) Manager {
 	return &manager{pool: pool}
 }
 
@@ -47,7 +46,7 @@ func (m *manager) InTransaction(ctx context.Context, fn func(ctx context.Context
 	return err
 }
 
-func (m *manager) GetConn(ctx context.Context) Connection {
+func (m *manager) GetConn(ctx context.Context) connection {
 	tx, ok := ctx.Value(txKey{}).(pgx.Tx)
 	if ok && tx != nil {
 		return tx

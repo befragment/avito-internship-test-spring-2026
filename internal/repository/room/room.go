@@ -6,15 +6,14 @@ import (
 	"github.com/Masterminds/squirrel"
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
 	entity "github.com/avito-internships/test-backend-1-befragment/internal/repository/entities"
-	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type RoomRepository struct {
-	conn *pgxpool.Pool
+	conn connection
 	sb   squirrel.StatementBuilderType
 }
 
-func NewRoomRepository(conn *pgxpool.Pool) *RoomRepository {
+func NewRoomRepository(conn connection) *RoomRepository {
 	return &RoomRepository{
 		conn: conn,
 		sb:   squirrel.StatementBuilder.PlaceholderFormat(squirrel.Dollar),

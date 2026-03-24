@@ -9,15 +9,14 @@ import (
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
 	entity "github.com/avito-internships/test-backend-1-befragment/internal/repository/entities"
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type BookingRepository struct {
-	conn *pgxpool.Pool
+	conn connection
 	sb   squirrel.StatementBuilderType
 }
 
-func NewBookingRepository(conn *pgxpool.Pool) *BookingRepository {
+func NewBookingRepository(conn connection) *BookingRepository {
 	return &BookingRepository{
 		conn: conn,
 		sb:   squirrel.StatementBuilder.PlaceholderFormat(squirrel.Dollar),
