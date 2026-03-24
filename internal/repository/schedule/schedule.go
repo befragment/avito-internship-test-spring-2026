@@ -124,4 +124,3 @@ func (r *ScheduleRepository) GetAll(ctx context.Context) ([]domain.Schedule, err
 
 	return schedules, nil
 }
-

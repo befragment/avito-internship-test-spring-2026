@@ -98,4 +98,3 @@ func (r *RoomRepository) ExistsByID(ctx context.Context, roomID string) (bool, e
 
 	return true, nil
 }
-
