@@ -34,7 +34,7 @@ func Router(
 
 		r.With(
 			amw.RequireAnyRole(logger, domain.RoleAdmin),
-		).Post("/schedules/create", schedulesHandler.Create)
+		).Post("/rooms/{roomId}/schedule/create", schedulesHandler.Create)
 	})
 
 	return r

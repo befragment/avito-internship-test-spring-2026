@@ -7,7 +7,6 @@ import (
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
 )
 
-
 type SlotGenService struct {
 	slotrepo slotRepository
 	uuidg    uuidGen

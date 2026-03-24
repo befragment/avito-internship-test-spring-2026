@@ -322,7 +322,7 @@ func TestService_generateExpectedSlots(t *testing.T) {
 			tname:       "success: no matching weekday produces no slots",
 			now:         time.Date(2026, 1, 6, 8, 0, 0, 0, time.UTC), // Tuesday
 			daysForward: 1,
-			schedule:    makeSchedule([]int{1}, 9, 0, 10, 0),         // Monday only
+			schedule:    makeSchedule([]int{1}, 9, 0, 10, 0), // Monday only
 			prepare: func(uuidg *MockuuidGen) {
 				// Вторник не входит в расписание, значит UUID вообще не нужен.
 				uuidg.EXPECT().New().Times(0)
