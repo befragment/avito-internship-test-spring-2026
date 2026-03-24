@@ -22,8 +22,8 @@ type Config struct {
 
 	LogLevel string
 
-	JWTSecret  string
-	JWTTTL     time.Duration
+	JWTSecret string
+	JWTTTL    time.Duration
 }
 
 func LoadConfig() (*Config, error) {
@@ -39,7 +39,7 @@ func LoadConfig() (*Config, error) {
 		DBSSLMode:  getEnv("POSTGRES_SSLMODE", "disable"),
 		LogLevel:   getEnv("LOG_LEVEL", "info"),
 		JWTSecret:  getEnv("JWT_SECRET", "secret123"),
-		JWTTTL:    secondsStringToDuration(getEnv("JWTTL_SECONDS", "14440")),
+		JWTTTL:     secondsStringToDuration(getEnv("JWTTL_SECONDS", "14440")),
 	}
 
 	cfg.Port = ":" + cfg.Port
