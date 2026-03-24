@@ -23,7 +23,7 @@ type Config struct {
 	LogLevel string
 
 	JWTSecret  string
-	JWTTTLSecs time.Duration
+	JWTTTL     time.Duration
 }
 
 func LoadConfig() (*Config, error) {
