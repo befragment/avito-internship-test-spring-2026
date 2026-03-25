@@ -90,7 +90,7 @@ func main() {
 		tokenProvider,
 		clock,
 	)
-	dummyAuthUsecase := dummyuc.NewDummyAuthUsecase(tokenProvider)
+	dummyAuthUsecase := dummyuc.NewDummyAuthUsecase(tokenProvider, userRepository)
 	fetchRoomUsecase := roomfetchuc.NewFetchRoomUsecase(roomRepository)
 	createRoomUsecase := roomcreateuc.NewCreateRoomUsecase(roomRepository, uuidGenerator, clock)
 	slotGenService := slotgenservice.NewSlotGenService(slotRepository, uuidGenerator)

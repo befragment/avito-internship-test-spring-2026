@@ -35,4 +35,3 @@ func toFetchAvailableSlotsResponse(slots []domain.Slot) FetchAvailableSlotsRespo
 	}
 	return out
 }
-

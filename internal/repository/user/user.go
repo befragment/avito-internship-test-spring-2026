@@ -59,6 +59,37 @@ func (r *UserRepository) GetByEmail(ctx context.Context, email string) (domain.U
 	}, nil
 }
 
+func (r *UserRepository) GetByID(ctx context.Context, userID string) (domain.User, error) {
+	var u e.UserDB
+
+	q := r.sb.
+		Select("id", "email", "role", "password_hash", "registered_at").
+		From("users").
+		Where(squirrel.Eq{"id": userID}).
+		Limit(1)
+
+	sql, args, err := q.ToSql()
+	if err != nil {
+		return domain.User{}, err
+	}
+
+	err = r.conn.QueryRow(ctx, sql, args...).Scan(
+		&u.ID,
+		&u.Email,
+		&u.Role,
+		&u.PasswordHash,
+		&u.RegisteredAt,
+	)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return domain.User{}, domain.ErrUserNotFound
+		}
+		return domain.User{}, err
+	}
+
+	return u.ToModel(), nil
+}
+
 func (r *UserRepository) Create(ctx context.Context, user domain.User) error {
 	q := r.sb.
 		Insert("users").

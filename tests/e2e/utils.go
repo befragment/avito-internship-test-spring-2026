@@ -8,7 +8,6 @@ import (
 	httpexpect "github.com/gavv/httpexpect/v2"
 )
 
-
 func waitForService(t *testing.T, e *httpexpect.Expect) {
 	t.Helper()
 
@@ -97,6 +96,35 @@ func createSchedule(t *testing.T, e *httpexpect.Expect, token, roomID string) *h
 		Object()
 }
 
+func createScheduleExpectError(
+	t *testing.T,
+	e *httpexpect.Expect,
+	token,
+	roomID string,
+	wantStatus int,
+	wantErrCode string,
+) {
+	t.Helper()
+
+	e.POST("/rooms/{roomId}/schedule/create", roomID).
+		WithHeader("Authorization", bearer(token)).
+		WithJSON(map[string]any{
+			"roomId":     roomID,
+			"daysOfWeek": []int{1},
+			"startTime":  "10:00",
+			"endTime":    "12:00",
+		}).
+		Expect().
+		Status(wantStatus).
+		JSON().
+		Object().
+		Value("error").
+		Object().
+		Value("code").
+		String().
+		IsEqual(wantErrCode)
+}
+
 func listSlots(t *testing.T, e *httpexpect.Expect, token, roomID, date string) *httpexpect.Array {
 	t.Helper()
 
@@ -125,6 +153,32 @@ func createBooking(t *testing.T, e *httpexpect.Expect, token, slotID string) *ht
 		Object().
 		Value("booking").
 		Object()
+}
+
+func createBookingExpectError(
+	t *testing.T,
+	e *httpexpect.Expect,
+	token,
+	slotID string,
+	wantStatus int,
+	wantErrCode string,
+) {
+	t.Helper()
+
+	e.POST("/bookings/create").
+		WithHeader("Authorization", bearer(token)).
+		WithJSON(map[string]any{
+			"slotId": slotID,
+		}).
+		Expect().
+		Status(wantStatus).
+		JSON().
+		Object().
+		Value("error").
+		Object().
+		Value("code").
+		String().
+		IsEqual(wantErrCode)
 }
 
 func cancelBooking(t *testing.T, e *httpexpect.Expect, token, bookingID string) *httpexpect.Object {

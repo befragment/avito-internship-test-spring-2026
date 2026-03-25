@@ -70,4 +70,3 @@ func (h *SlotsHandler) Fetch(w http.ResponseWriter, r *http.Request) {
 
 	utils.RespondWithJSON(w, http.StatusOK, toFetchAvailableSlotsResponse(slots))
 }
-

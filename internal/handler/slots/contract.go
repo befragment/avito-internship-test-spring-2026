@@ -11,4 +11,3 @@ import (
 type fetchAvailableSlotsUsecase interface {
 	Fetch(ctx context.Context, in fetch.FetchAvailableSlotsIn, actor p.Principal) ([]domain.Slot, error)
 }
-

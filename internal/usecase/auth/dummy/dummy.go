@@ -8,6 +8,7 @@ import (
 
 type DummyAuthUsecase struct {
 	tp tokenProvider
+	ur userRepository
 }
 
 var (
@@ -15,8 +16,8 @@ var (
 	dummyAdmin = "22222222-2222-2222-2222-222222222222"
 )
 
-func NewDummyAuthUsecase(tp tokenProvider) *DummyAuthUsecase {
-	return &DummyAuthUsecase{tp: tp}
+func NewDummyAuthUsecase(tp tokenProvider, ur userRepository) *DummyAuthUsecase {
+	return &DummyAuthUsecase{tp: tp, ur: ur}
 }
 
 func (uc *DummyAuthUsecase) GenerateToken(ctx context.Context, role string) (string, error) {
@@ -31,7 +32,12 @@ func (uc *DummyAuthUsecase) GenerateToken(ctx context.Context, role string) (str
 		return "", domain.ErrInvalidRole
 	}
 
-	token, err := uc.tp.Generate(ctx, userID, role)
+	user, err := uc.ur.GetByID(ctx, userID)
+	if err != nil {
+		return "", err
+	}
+
+	token, err := uc.tp.Generate(ctx, user.ID, role)
 	if err != nil {
 		return "", err
 	}
