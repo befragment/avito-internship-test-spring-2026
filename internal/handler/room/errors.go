@@ -10,8 +10,8 @@ import (
 
 func handleRoomCreateError(w http.ResponseWriter, err error) {
 	switch {
-	case errors.Is(err, domain.ErrInvalidCredentials):
-		utils.RespondForbidden(w, "forbidden")
+	case errors.Is(err, domain.ErrForbidden):
+		utils.RespondForbidden(w, err.Error())
 		return
 
 	case errors.Is(err, domain.ErrInvalidRoomCapacity):

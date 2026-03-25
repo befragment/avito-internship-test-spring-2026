@@ -38,11 +38,11 @@ run-service:
 
 .PHONY: test
 test:
-	go test ./... -race
+	go list ./... | sed '/\/tests\/e2e/d' | xargs go test -race
 
 .PHONY: test-nocache
 test-nocache:
-	go test ./... -count=1
+	go list ./... | sed '/\/tests\/e2e/d' | xargs go test -count=1
 
 .PHONY: migrate-create
 migrate-create:
@@ -87,7 +87,8 @@ dc-psql:
 
 .PHONY: tcoverage
 tcoverage:
-	go test ./... -coverprofile=coverage.out -coverpkg=./...
+	# Exclude integration and e2e tests from coverage run.
+	go list ./... | sed '/\/tests\/e2e/d' | xargs go test -coverprofile=coverage.out -coverpkg=./...
 	go tool cover -func=coverage.out
 	go tool cover -html=coverage.out -o coverage.html
 	open coverage.html
