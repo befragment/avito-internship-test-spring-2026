@@ -19,6 +19,7 @@ RUN apt-get update && apt-get install -y ca-certificates wget && rm -rf /var/lib
 COPY --from=builder /out/service /service
 COPY --from=builder /out/goose /usr/local/bin/goose
 COPY --from=builder /app/migrations /app/migrations
+COPY --from=builder /app/scripts/migrate.sh /app/scripts/migrate.sh
 
 USER nobody
 
