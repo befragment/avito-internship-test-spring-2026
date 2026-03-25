@@ -39,8 +39,8 @@ import (
 	roomcreateuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/create"
 	roomfetchuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/fetch"
 	schedulecreateuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/schedule/create"
-	fetchslotsuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/fetch"
 	slotbackfill "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/backfill"
+	fetchslotsuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/fetch"
 	slotgenservice "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/slotgenservice"
 	jwtprovider "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
 	clockprovider "github.com/avito-internships/test-backend-1-befragment/pkg/clock"
@@ -51,7 +51,6 @@ import (
 	shutdown "github.com/avito-internships/test-backend-1-befragment/pkg/shutdown"
 	uuidgen "github.com/avito-internships/test-backend-1-befragment/pkg/uuidgen"
 )
-
 
 func main() {
 	ctx := shutdown.WaitForShutdown()
@@ -143,7 +142,6 @@ func main() {
 	<-ctx.Done()
 	logger.Info("Service stopped gracefully")
 }
-
 
 const slotBackfillInterval = 5 * time.Minute
 
