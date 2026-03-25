@@ -81,6 +81,7 @@ func (h *BookingHandler) Cancel(w http.ResponseWriter, r *http.Request) {
 // @Failure 401 {object} utils.ErrorResponse
 // @Failure 403 {object} utils.ErrorResponse
 // @Failure 404 {object} utils.ErrorResponse
+// @Failure 409 {object} utils.ErrorResponse
 // @Failure 500 {object} utils.ErrorResponse
 // @Router /bookings/create [post]
 func (h *BookingHandler) Create(w http.ResponseWriter, r *http.Request) {

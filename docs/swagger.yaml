@@ -193,6 +193,24 @@ definitions:
       startTime:
         type: string
     type: object
+  slots.FetchAvailableSlotsResponse:
+    properties:
+      slots:
+        items:
+          $ref: '#/definitions/slots.SlotItem'
+        type: array
+    type: object
+  slots.SlotItem:
+    properties:
+      end:
+        type: string
+      id:
+        type: string
+      roomId:
+        type: string
+      start:
+        type: string
+    type: object
   utils.ErrorBody:
     properties:
       code:
@@ -290,6 +308,10 @@ paths:
             $ref: '#/definitions/utils.ErrorResponse'
         "404":
           description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "409":
+          description: Conflict
           schema:
             $ref: '#/definitions/utils.ErrorResponse'
         "500":
@@ -418,10 +440,6 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/auth.ResponseLogin'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
@@ -514,6 +532,48 @@ paths:
       summary: Создать расписание переговорки (только admin)
       tags:
       - Schedules
+  /rooms/{roomId}/slots/list:
+    get:
+      parameters:
+      - description: Room ID
+        in: path
+        name: roomId
+        required: true
+        type: string
+      - description: Date in format ISO 8601 (YYYY-MM-DD)
+        in: query
+        name: date
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/slots.FetchAvailableSlotsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Список доступных для бронирования слотов по переговорке и дате (admin
+        и user)
+      tags:
+      - Slots
   /rooms/create:
     post:
       consumes:

@@ -48,7 +48,6 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 // @Param request body RequestLogin true "login payload"
 // @Success 200 {object} ResponseLogin
 // @Failure 401 {object} utils.ErrorResponse
-// @Failure 400 {object} utils.ErrorResponse
 // @Failure 500 {object} utils.ErrorResponse
 // @Router /login [post]
 func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {

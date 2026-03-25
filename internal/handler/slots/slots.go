@@ -28,7 +28,6 @@ func NewSlotsHandler(fetchUC fetchAvailableSlotsUsecase) *SlotsHandler {
 // @Success 200 {object} FetchAvailableSlotsResponse
 // @Failure 400 {object} utils.ErrorResponse
 // @Failure 401 {object} utils.ErrorResponse
-// @Failure 403 {object} utils.ErrorResponse
 // @Failure 404 {object} utils.ErrorResponse
 // @Failure 500 {object} utils.ErrorResponse
 // @Router /rooms/{roomId}/slots/list [get]
