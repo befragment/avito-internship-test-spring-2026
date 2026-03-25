@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	authh "github.com/avito-internships/test-backend-1-befragment/internal/handler/auth/auth"
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
+	authh "github.com/avito-internships/test-backend-1-befragment/internal/handler/auth/auth"
 	"github.com/avito-internships/test-backend-1-befragment/internal/handler/utils"
 	"github.com/golang/mock/gomock"
 	"github.com/stretchr/testify/assert"
@@ -42,20 +42,20 @@ func TestAuthHandler_Register(t *testing.T) {
 	}
 
 	tests := []struct {
-		name           string
-		body           string
-		setupMocks     func(mock *MockauthUsecase)
-		wantStatusCode int
-		wantErrCode    string
-		wantErrMessage string
+		name                   string
+		body                   string
+		setupMocks             func(mock *MockauthUsecase)
+		wantStatusCode         int
+		wantErrCode            string
+		wantErrMessage         string
 		wantErrNonEmptyMessage bool
-		wantResp       *authh.ResponseRegister
+		wantResp               *authh.ResponseRegister
 	}{
 		{
-			name:           "bad request: broken json",
-			body:           `{"email":`,
-			wantStatusCode: http.StatusBadRequest,
-			wantErrCode:    utils.ErrCodeInvalidRequest,
+			name:                   "bad request: broken json",
+			body:                   `{"email":`,
+			wantStatusCode:         http.StatusBadRequest,
+			wantErrCode:            utils.ErrCodeInvalidRequest,
 			wantErrNonEmptyMessage: true,
 			setupMocks: func(mock *MockauthUsecase) {
 				mock.EXPECT().Register(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).Times(0)
@@ -151,20 +151,20 @@ func TestAuthHandler_Login(t *testing.T) {
 	token := "token-123"
 
 	tests := []struct {
-		name           string
-		body           string
-		setupMocks     func(mock *MockauthUsecase)
-		wantStatusCode int
-		wantErrCode    string
-		wantErrMessage string
+		name                   string
+		body                   string
+		setupMocks             func(mock *MockauthUsecase)
+		wantStatusCode         int
+		wantErrCode            string
+		wantErrMessage         string
 		wantErrNonEmptyMessage bool
-		wantResp       *authh.ResponseLogin
+		wantResp               *authh.ResponseLogin
 	}{
 		{
-			name:           "bad request: broken json",
-			body:           `{"email":`,
-			wantStatusCode: http.StatusBadRequest,
-			wantErrCode:    utils.ErrCodeInvalidRequest,
+			name:                   "bad request: broken json",
+			body:                   `{"email":`,
+			wantStatusCode:         http.StatusBadRequest,
+			wantErrCode:            utils.ErrCodeInvalidRequest,
 			wantErrNonEmptyMessage: true,
 			setupMocks: func(mock *MockauthUsecase) {
 				mock.EXPECT().Login(gomock.Any(), gomock.Any(), gomock.Any()).Times(0)
@@ -253,4 +253,3 @@ func TestAuthHandler_Login(t *testing.T) {
 		})
 	}
 }
-

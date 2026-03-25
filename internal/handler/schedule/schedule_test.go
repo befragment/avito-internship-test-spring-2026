@@ -187,7 +187,7 @@ func TestScheduleHandler_Create(t *testing.T) {
 		},
 		{
 			name: "not found: room does not exist",
-			req: newCreateScheduleRequest("missing-room", validBody, admin),
+			req:  newCreateScheduleRequest("missing-room", validBody, admin),
 			prepare: func(m *MockcreateScheduleUsecase) {
 				wantMissing := schedulecreate.ScheduleCreateIn{
 					RoomID:     "missing-room",
@@ -253,7 +253,7 @@ func TestScheduleHandler_Create(t *testing.T) {
 		},
 		{
 			name: "success: time range 00:00 to 23:30",
-			req: newCreateScheduleRequest("room-1", `{"daysOfWeek":[5],"startTime":"00:00","endTime":"23:30"}`, admin),
+			req:  newCreateScheduleRequest("room-1", `{"daysOfWeek":[5],"startTime":"00:00","endTime":"23:30"}`, admin),
 			prepare: func(m *MockcreateScheduleUsecase) {
 				wantEdge := schedulecreate.ScheduleCreateIn{
 					RoomID:     "room-1",

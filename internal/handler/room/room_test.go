@@ -12,8 +12,8 @@ import (
 
 	domain "github.com/avito-internships/test-backend-1-befragment/internal/domain"
 	roomh "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
-	roomcreate "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/create"
 	"github.com/avito-internships/test-backend-1-befragment/internal/handler/utils"
+	roomcreate "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/create"
 	jwtctx "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
 	"github.com/avito-internships/test-backend-1-befragment/pkg/auth/principal"
 	"github.com/golang/mock/gomock"
@@ -68,8 +68,8 @@ func TestRoomHandler_List(t *testing.T) {
 		wantListPayload *roomh.ListRoomsResponse
 	}{
 		{
-			name:      "unauthorized: principal missing",
-			actor:     nil,
+			name:  "unauthorized: principal missing",
+			actor: nil,
 			mockPrepare: func(fetchMock *MockfetchRoomUsecase) {
 				fetchMock.EXPECT().
 					Fetch(gomock.Any(), gomock.Any()).
@@ -132,7 +132,7 @@ func TestRoomHandler_List(t *testing.T) {
 					Fetch(gomock.Any(), gomock.Eq(principal.Principal{UserID: "u-3", Role: domain.RoleUser})).
 					Return(rooms, nil)
 			},
-			wantStatusCode: http.StatusOK,
+			wantStatusCode:  http.StatusOK,
 			wantListPayload: &wantListResp,
 		},
 		{
@@ -146,7 +146,7 @@ func TestRoomHandler_List(t *testing.T) {
 					Fetch(gomock.Any(), gomock.Eq(principal.Principal{UserID: "u-4", Role: domain.RoleUser})).
 					Return(emptyRooms, nil)
 			},
-			wantStatusCode: http.StatusOK,
+			wantStatusCode:  http.StatusOK,
 			wantListPayload: &wantEmptyListResp,
 		},
 	}
@@ -253,13 +253,13 @@ func TestRoomHandler_Create(t *testing.T) {
 	}
 
 	tests := []struct {
-		name            string
-		actor           *principal.Principal
-		body            string
-		mockPrepare     func(fetchMock *MockcreateRoomUsecase)
-		wantStatusCode  int
-		wantError       *utils.ErrorResponse
-		wantCreateResp  *roomh.CreateRoomResponse
+		name           string
+		actor          *principal.Principal
+		body           string
+		mockPrepare    func(fetchMock *MockcreateRoomUsecase)
+		wantStatusCode int
+		wantError      *utils.ErrorResponse
+		wantCreateResp *roomh.CreateRoomResponse
 	}{
 		{
 			name:           "unauthorized: principal missing",
@@ -284,7 +284,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				UserID: "u-1",
 				Role:   domain.RoleAdmin,
 			},
-			body:            `{"name":"   "}`,
+			body:           `{"name":"   "}`,
 			wantStatusCode: http.StatusBadRequest,
 			wantError: &utils.ErrorResponse{
 				Error: utils.ErrorBody{
@@ -304,7 +304,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				UserID: "u-1",
 				Role:   domain.RoleAdmin,
 			},
-			body: `{"name":`,
+			body:           `{"name":`,
 			wantStatusCode: http.StatusBadRequest,
 			wantError: &utils.ErrorResponse{
 				Error: utils.ErrorBody{
@@ -324,7 +324,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				UserID: "u-2",
 				Role:   domain.RoleUser,
 			},
-			body:            `{"name":"room-1","description":"desc","capacity":10}`,
+			body:           `{"name":"room-1","description":"desc","capacity":10}`,
 			wantStatusCode: http.StatusForbidden,
 			wantError: &utils.ErrorResponse{
 				Error: utils.ErrorBody{
@@ -350,7 +350,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				UserID: "u-3",
 				Role:   domain.RoleAdmin,
 			},
-			body:            `{"name":"room-1","description":"desc","capacity":10}`,
+			body:           `{"name":"room-1","description":"desc","capacity":10}`,
 			wantStatusCode: http.StatusInternalServerError,
 			wantError: &utils.ErrorResponse{
 				Error: utils.ErrorBody{
@@ -376,7 +376,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				UserID: "u-4",
 				Role:   domain.RoleAdmin,
 			},
-			body:            `{"name":" room-1 ","description":"room description","capacity":10}`,
+			body:           `{"name":" room-1 ","description":"room description","capacity":10}`,
 			wantStatusCode: http.StatusCreated,
 			wantCreateResp: &wantCreateResp,
 			mockPrepare: func(createMock *MockcreateRoomUsecase) {
@@ -397,7 +397,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				UserID: "u-5",
 				Role:   domain.RoleAdmin,
 			},
-			body:            `{"name":" room-2 ","capacity":0}`,
+			body:           `{"name":" room-2 ","capacity":0}`,
 			wantStatusCode: http.StatusCreated,
 			wantCreateResp: &wantCreateRespNoDesc,
 			mockPrepare: func(createMock *MockcreateRoomUsecase) {
@@ -417,7 +417,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				UserID: "u-6",
 				Role:   domain.RoleAdmin,
 			},
-			body:            `{"name":" room-6 ","description":"","capacity":10}`,
+			body:           `{"name":" room-6 ","description":"","capacity":10}`,
 			wantStatusCode: http.StatusCreated,
 			wantCreateResp: &wantCreateRespEmptyDesc,
 			mockPrepare: func(createMock *MockcreateRoomUsecase) {
@@ -438,7 +438,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				UserID: "u-7",
 				Role:   domain.RoleAdmin,
 			},
-			body:            `{"name":" room-7 ","description":"room description","capacity":null}`,
+			body:           `{"name":" room-7 ","description":"room description","capacity":null}`,
 			wantStatusCode: http.StatusCreated,
 			wantCreateResp: &wantCreateRespCapacityNull,
 			mockPrepare: func(createMock *MockcreateRoomUsecase) {
@@ -465,8 +465,7 @@ func TestRoomHandler_Create(t *testing.T) {
 				tc.mockPrepare(createMock)
 			}
 
-			var bodyReader *bytes.Reader
-			bodyReader = bytes.NewReader([]byte(tc.body))
+			bodyReader := bytes.NewReader([]byte(tc.body))
 
 			ctx := context.Background()
 			if tc.actor != nil {
@@ -501,4 +500,3 @@ func TestRoomHandler_Create(t *testing.T) {
 		})
 	}
 }
-
