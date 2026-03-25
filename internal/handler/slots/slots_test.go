@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	slosh "github.com/avito-internships/test-backend-1-befragment/internal/handler/slots"
 	"github.com/avito-internships/test-backend-1-befragment/internal/domain"
+	slosh "github.com/avito-internships/test-backend-1-befragment/internal/handler/slots"
 	"github.com/avito-internships/test-backend-1-befragment/internal/handler/utils"
 	fetchuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/fetch"
 	jwtctx "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
@@ -117,10 +117,10 @@ func TestSlotsHandler_Fetch(t *testing.T) {
 			wantBodyKey: "error",
 		},
 		{
-			name:      "forbidden: fetch returns domain.ErrForbidden",
-			roomID:    "room-1",
-			dateStr:   "2026-03-01",
-			principal: allowedPrincipal,
+			name:           "forbidden: fetch returns domain.ErrForbidden",
+			roomID:         "room-1",
+			dateStr:        "2026-03-01",
+			principal:      allowedPrincipal,
 			wantStatusCode: http.StatusForbidden,
 			wantErr: &utils.ErrorResponse{
 				Error: utils.ErrorBody{
@@ -141,10 +141,10 @@ func TestSlotsHandler_Fetch(t *testing.T) {
 			wantBodyKey: "error",
 		},
 		{
-			name:      "not found: fetch returns domain.ErrRoomNotFound",
-			roomID:    "room-2",
-			dateStr:   "2026-03-01",
-			principal: allowedPrincipal,
+			name:           "not found: fetch returns domain.ErrRoomNotFound",
+			roomID:         "room-2",
+			dateStr:        "2026-03-01",
+			principal:      allowedPrincipal,
 			wantStatusCode: http.StatusNotFound,
 			wantErr: &utils.ErrorResponse{
 				Error: utils.ErrorBody{
@@ -165,10 +165,10 @@ func TestSlotsHandler_Fetch(t *testing.T) {
 			wantBodyKey: "error",
 		},
 		{
-			name:      "internal: fetch returns arbitrary error",
-			roomID:    "room-3",
-			dateStr:   "2026-03-01",
-			principal: allowedPrincipal,
+			name:           "internal: fetch returns arbitrary error",
+			roomID:         "room-3",
+			dateStr:        "2026-03-01",
+			principal:      allowedPrincipal,
 			wantStatusCode: http.StatusInternalServerError,
 			wantErr: &utils.ErrorResponse{
 				Error: utils.ErrorBody{
@@ -189,10 +189,10 @@ func TestSlotsHandler_Fetch(t *testing.T) {
 			wantBodyKey: "error",
 		},
 		{
-			name:    "success: returns slots",
-			roomID:  "room-4",
-			dateStr: "2026-03-01",
-			principal: allowedPrincipal,
+			name:           "success: returns slots",
+			roomID:         "room-4",
+			dateStr:        "2026-03-01",
+			principal:      allowedPrincipal,
 			wantStatusCode: http.StatusOK,
 			wantResp: &slosh.FetchAvailableSlotsResponse{
 				Slots: []slosh.SlotItem{
@@ -214,10 +214,10 @@ func TestSlotsHandler_Fetch(t *testing.T) {
 			wantBodyKey: "slots",
 		},
 		{
-			name:    "success: returns empty slots",
-			roomID:  "room-5",
-			dateStr: "2026-03-01",
-			principal: allowedPrincipal,
+			name:           "success: returns empty slots",
+			roomID:         "room-5",
+			dateStr:        "2026-03-01",
+			principal:      allowedPrincipal,
 			wantStatusCode: http.StatusOK,
 			wantResp: &slosh.FetchAvailableSlotsResponse{
 				Slots: []slosh.SlotItem{},
@@ -271,4 +271,3 @@ func TestSlotsHandler_Fetch(t *testing.T) {
 		})
 	}
 }
-

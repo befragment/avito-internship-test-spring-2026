@@ -18,6 +18,8 @@ func handleCreateScheduleError(w http.ResponseWriter, err error) {
 		utils.RespondBadRequest(w, err.Error())
 	case errors.Is(err, domain.ErrScheduleAlreadyExists):
 		utils.RespondScheduleConflict(w, err.Error())
+	case errors.Is(err, domain.ErrRoomNotFound):
+		utils.RespondRoomNotFound(w, err.Error())
 	default:
 		utils.RespondInternalServerError(w, err)
 	}
