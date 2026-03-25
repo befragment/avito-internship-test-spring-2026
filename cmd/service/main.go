@@ -40,6 +40,7 @@ import (
 	roomfetchuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/fetch"
 	schedulecreateuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/schedule/create"
 	fetchslotsuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/fetch"
+	slotbackfill "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/backfill"
 	slotgenservice "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/slotgenservice"
 	jwtprovider "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
 	clockprovider "github.com/avito-internships/test-backend-1-befragment/pkg/clock"
@@ -50,6 +51,7 @@ import (
 	shutdown "github.com/avito-internships/test-backend-1-befragment/pkg/shutdown"
 	uuidgen "github.com/avito-internships/test-backend-1-befragment/pkg/uuidgen"
 )
+
 
 func main() {
 	ctx := shutdown.WaitForShutdown()
@@ -67,8 +69,6 @@ func main() {
 
 	pool := database.MustInitPool(cfg.PostgresDSN(), logger)
 	defer pool.Close()
-
-	// TODO: add go Moninitor_slots()
 
 	clock := clockprovider.NewClock()
 	uuidGenerator := uuidgen.NewUUIDGenerator()
@@ -94,6 +94,8 @@ func main() {
 	fetchRoomUsecase := roomfetchuc.NewFetchRoomUsecase(roomRepository)
 	createRoomUsecase := roomcreateuc.NewCreateRoomUsecase(roomRepository, uuidGenerator, clock)
 	slotGenService := slotgenservice.NewSlotGenService(slotRepository, uuidGenerator)
+	slotBackfillUsecase := slotbackfill.NewBackfillUsecase(scheduleRepository, slotGenService, clock, logger)
+	go slotBackfillUsecase.Run(ctx, slotBackfillInterval)
 	scheduleCreateUsecase := schedulecreateuc.NewScheduleCreateUsecase(
 		scheduleRepository,
 		slotGenService,
@@ -141,6 +143,9 @@ func main() {
 	<-ctx.Done()
 	logger.Info("Service stopped gracefully")
 }
+
+
+const slotBackfillInterval = 5 * time.Minute
 
 func startServer(ctx context.Context, port string, handler http.Handler, logger *l.Logger) {
 	srv := &http.Server{
