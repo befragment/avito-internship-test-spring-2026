@@ -8,6 +8,7 @@ help:
 	@echo "  up              - run docker compose up -d --build and apply migrations"
 	@echo "  seed            - apply seed data to DB"
 	@echo "  e2e             - run local e2e via docker-compose.e2e.yaml"
+	@echo "  test-e2e        - run e2e tests in docker (compose down -v, then up --build)"
 
 	@echo "  build           - build HTTP service binary (alias: build-service)"
 	@echo "  run             - run HTTP service with go run (alias: run-service)"
@@ -105,6 +106,10 @@ lint:
 swag:
 	swag init -g cmd/service/main.go -o docs
 
-.PHONY: e2e
+.PHONY: e2e test-e2e
 e2e:
 	sh ./scripts/e2e-local.sh
+
+test-e2e:
+	$(DOCKER_COMPOSE) -f docker-compose.e2e.yaml down -v
+	$(DOCKER_COMPOSE) -f docker-compose.e2e.yaml up --build --abort-on-container-exit --exit-code-from e2e-tests
