@@ -25,6 +25,10 @@ type schedulesHandler interface {
 	Create(w http.ResponseWriter, r *http.Request)
 }
 
+type slotsHandler interface {
+	Fetch(w http.ResponseWriter, r *http.Request)
+}
+
 type bookingsHandler interface {
 	Create(w http.ResponseWriter, r *http.Request)
 	FetchAdmin(w http.ResponseWriter, r *http.Request)

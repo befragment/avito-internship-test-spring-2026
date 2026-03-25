@@ -1,0 +1,14 @@
+FROM golang:1.25
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+
+ENV CGO_ENABLED=0
+ENV GOMODCACHE=/go/pkg/mod
+ENV GOCACHE=/root/.cache/go-build
+
+CMD ["go", "test", "./tests/e2e", "-v", "-count=1"]

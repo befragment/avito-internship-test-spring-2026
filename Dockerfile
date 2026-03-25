@@ -8,13 +8,13 @@ RUN go mod download
 COPY . .
 
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /out/service ./cmd/service
-RUN GOBIN=/out go install github.com/pressly/goose/v3/cmd/goose@latest
+RUN GOBIN=/out go install github.com/pressly/goose/v3/cmd/goose@v3.24.3
 
 FROM debian:bookworm-slim
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y ca-certificates wget && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /out/service /service
 COPY --from=builder /out/goose /usr/local/bin/goose

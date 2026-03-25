@@ -23,6 +23,7 @@ import (
 	roomh "github.com/avito-internships/test-backend-1-befragment/internal/handler/room"
 	routing "github.com/avito-internships/test-backend-1-befragment/internal/handler/routing"
 	scheduleh "github.com/avito-internships/test-backend-1-befragment/internal/handler/schedule"
+	slotsh "github.com/avito-internships/test-backend-1-befragment/internal/handler/slots"
 	bookingrepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/booking"
 	roomrepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/room"
 	schedulerepo "github.com/avito-internships/test-backend-1-befragment/internal/repository/schedule"
@@ -38,6 +39,7 @@ import (
 	roomcreateuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/create"
 	roomfetchuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/rooms/fetch"
 	schedulecreateuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/schedule/create"
+	fetchslotsuc "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/fetch"
 	slotgenservice "github.com/avito-internships/test-backend-1-befragment/internal/usecase/slots/slotgenservice"
 	jwtprovider "github.com/avito-internships/test-backend-1-befragment/pkg/auth/jwtprovider"
 	clockprovider "github.com/avito-internships/test-backend-1-befragment/pkg/clock"
@@ -65,6 +67,8 @@ func main() {
 
 	pool := database.MustInitPool(cfg.PostgresDSN(), logger)
 	defer pool.Close()
+
+	// TODO: add go Moninitor_slots()
 
 	clock := clockprovider.NewClock()
 	uuidGenerator := uuidgen.NewUUIDGenerator()
@@ -107,6 +111,7 @@ func main() {
 		clock,
 		txManager,
 	)
+	fetchAvailableSlotsUsecase := fetchslotsuc.NewFetchAvailableSlotsUsecase(roomRepository, slotRepository)
 
 	authHandler := authh.NewAuthHandler(authUsecase)
 	dummyAuthHandler := dummyh.NewDummyAuthHandler(dummyAuthUsecase)
@@ -118,6 +123,7 @@ func main() {
 		bookingFetchUserUsecase,
 		bookingCreateUsecase,
 	)
+	slotsHandler := slotsh.NewSlotsHandler(fetchAvailableSlotsUsecase)
 
 	router := routing.Router(
 		logger,
@@ -127,6 +133,7 @@ func main() {
 		dummyAuthHandler,
 		roomHandler,
 		scheduleHandler,
+		slotsHandler,
 		bookingHandler,
 	)
 	logger.Info("Starting service...")

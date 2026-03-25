@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: avito-e2e-postgres
+    environment:
+      POSTGRES_DB: avito-test-2026-db
+      POSTGRES_USER: avito-test-2026-user
+      POSTGRES_PASSWORD: avito-test-2026-pass
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U avito-test-2026-user -d avito-test-2026-db"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: avito-e2e-service
+    environment:
+      PORT: 8080
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: avito-test-2026-user
+      POSTGRES_PASSWORD: avito-test-2026-pass
+      POSTGRES_DB: avito-test-2026-db
+      POSTGRES_SSLMODE: disable
+      JWT_SECRET: secret123
+      JWTTL_SECONDS: 14440
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/_info >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  e2e-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.e2e
+    container_name: avito-e2e-tests
+    working_dir: /app
+    environment:
+      E2E_BASE_URL: http://service:8080
+    depends_on:
+      service:
+        condition: service_healthy

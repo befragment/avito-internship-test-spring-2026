@@ -7,6 +7,7 @@ help:
 	@echo "Available targets:"
 	@echo "  up              - run docker compose up -d --build and apply migrations"
 	@echo "  seed            - apply seed data to DB"
+	@echo "  e2e             - run local e2e via docker-compose.e2e.yaml"
 
 	@echo "  build           - build HTTP service binary (alias: build-service)"
 	@echo "  run             - run HTTP service with go run (alias: run-service)"
@@ -102,3 +103,7 @@ lint:
 .PHONY: swag
 swag:
 	swag init -g cmd/service/main.go -o docs
+
+.PHONY: e2e
+e2e:
+	sh ./scripts/e2e-local.sh

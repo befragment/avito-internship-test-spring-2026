@@ -17,6 +17,7 @@ func Router(
 	dummyauth dummyAuthHandler,
 	roomsHandler roomsHandler,
 	schedulesHandler schedulesHandler,
+	slotsHandler slotsHandler,
 	bookingsHandler bookingsHandler,
 ) *chi.Mux {
 	r := chi.NewRouter()
@@ -43,6 +44,10 @@ func Router(
 		r.With(
 			amw.RequireAnyRole(logger, domain.RoleAdmin),
 		).Post("/rooms/{roomId}/schedule/create", schedulesHandler.Create)
+
+		r.With(
+			amw.RequireAnyRole(logger, domain.RoleAdmin, domain.RoleUser),
+		).Get("/rooms/{roomId}/slots/list", slotsHandler.Fetch)
 
 		r.With(
 			amw.RequireAnyRole(logger, domain.RoleUser),
